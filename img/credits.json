@@ -1,0 +1,164 @@
+{
+ "rj45": {
+  "caption": "RJ45 (8P8C) plugs on Cat 5e patch cables",
+  "author": "DiscDepotDundee.co.uk (Disk Depot Ltd.)",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cat-5e_Ethernet_network_cable_RJ45_end_connectors.jpg",
+  "w": 800,
+  "h": 600
+ },
+ "lc": {
+  "caption": "LC fiber connector: small form factor, push-pull latch",
+  "author": "Adamantios",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:LC-optical-fiber-connector-hdr-0a.jpg",
+  "w": 800,
+  "h": 600
+ },
+ "sc": {
+  "caption": "SC fiber connector: square, push-pull",
+  "author": "Adamantios",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:SC-optical-fiber-connector-hdr-0a.jpg",
+  "w": 800,
+  "h": 600
+ },
+ "st": {
+  "caption": "ST fiber connector: round, bayonet twist-lock",
+  "author": "Adamantios",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:ST-optical-fiber-connector-hdr-0a.jpg",
+  "w": 800,
+  "h": 1247
+ },
+ "mpo": {
+  "caption": "24-fiber MPO connector for high-speed parallel optics",
+  "author": "Reichle & De-Massari",
+  "license": "CC BY-SA 3.0 de",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:MPO_Stecker_HR.jpg",
+  "w": 800,
+  "h": 636
+ },
+ "fconn": {
+  "caption": "F-type connector on coaxial cable (cable modems, TV)",
+  "author": "Colin",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:F_Connector_Side.jpg",
+  "w": 800,
+  "h": 533
+ },
+ "sfp": {
+  "caption": "SFP transceiver, showing its separate transmit and receive ports",
+  "author": "SFP-front.jpg: Adamantios derivative work: MichaelFrey (talk)",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:SFP-front-RX-TX.jpg",
+  "w": 800,
+  "h": 600
+ },
+ "rack": {
+  "caption": "Rack-mounted switches patched to patch panels in a 19-inch rack",
+  "author": "Dsimic",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:19-inch_rackmount_Ethernet_switches_and_patch_panels.jpg",
+  "w": 800,
+  "h": 600
+ },
+ "messy": {
+  "caption": "What poor cable management looks like",
+  "author": "Kim Scarborough from Chicago, IL",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Server_Rack_with_Spaghetti-Like_Mass_of_Network_Cables.jpg",
+  "w": 800,
+  "h": 600
+ },
+ "dc": {
+  "caption": "Data center rows; the exposed rack rears show cold-aisle containment",
+  "author": "Hugovanmeijeren",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cern_datacenter.jpg",
+  "w": 800,
+  "h": 533
+ },
+ "ups": {
+  "caption": "Large UPS system in a data center",
+  "author": "Derrick Coetzee from Berkeley, CA, USA",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:MGE_Uninterruptible_Power_Supply_at_NERSC.jpg",
+  "w": 800,
+  "h": 533
+ },
+ "ap": {
+  "caption": "Enterprise wireless access point",
+  "author": "Huhbakker",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Cisco_Aironet_1100.jpg",
+  "w": 800,
+  "h": 1067
+ },
+ "punch": {
+  "caption": "Punch-down tool with Krone and 110 blades",
+  "author": "Adamantios",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Punch-down-tool-Krone-and-110-0a.jpg",
+  "w": 800,
+  "h": 600
+ },
+ "block110": {
+  "caption": "110 punch-down block (insulation displacement)",
+  "author": "Adamantios",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:110-punch-block-IDC-0a.jpg",
+  "w": 800,
+  "h": 600
+ },
+ "toner": {
+  "caption": "Tone generator (right) and probe (left) for tracing cables",
+  "author": "Adamantios",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tone-generator-and-wire-tracker-0a.jpg",
+  "w": 800,
+  "h": 600
+ },
+ "tester": {
+  "caption": "Basic network cable tester (wiremap and continuity)",
+  "author": "Adamantios",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cable-tester-0a.jpg",
+  "w": 800,
+  "h": 600
+ },
+ "otdr": {
+  "caption": "Optical time-domain reflectometer (OTDR)",
+  "author": "Electron",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:OTDR_-_Yokogawa_AQ7270_-_1.jpg",
+  "w": 800,
+  "h": 600
+ },
+ "otdrtrace": {
+  "caption": "OTDR trace: spikes and steps mark connectors, splices and breaks",
+  "author": "OLC Fiber from Lakewood, CO, USA",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:OTDR_trace_data_(5295373333).jpg",
+  "w": 800,
+  "h": 472
+ }
+}
