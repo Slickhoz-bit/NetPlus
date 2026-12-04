@@ -1,4 +1,5 @@
-- New Learn tab: in-depth lessons for all 25 N10-009 objectives, each with a real-world case study
-- Photos of real hardware (connectors, transceivers, racks, test tools) from Wikimedia Commons, credited in the app
-- Go deeper on every question explains why each wrong option is wrong and links to its lesson
-- Quiz any single objective straight from its lesson
+- Today tab: set your exam date for a daily study plan, track your streak, and get a daily reminder notification
+- Labs: 21 hands-on exercises for performance-based questions (identify hardware, ports, subnetting, firewall rules, command output, find the fault)
+- 95 more questions (297 total, at least 10 per objective) and diagrams in the lessons
+- Drills: acronym drill and brain dump, plus score history on Progress
+- Fact-check corrections across lessons and explanations

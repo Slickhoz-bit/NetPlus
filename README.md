@@ -7,13 +7,16 @@ A phone-first study app for the CompTIA Network+ **N10-009** exam. It's built ar
 
 ## What's in it
 
-- **Learn:** an in-depth lesson for each of the 25 N10-009 objectives, with key points, a real-world case study and photos of real hardware. Each lesson links to a quiz on just that objective.
-- **Quiz:** 202 original multiple-choice questions covering every N10-009 objective. Each answer comes with an explanation, an "Ask yourself" prompt and a **Go deeper** panel explaining why each wrong option is wrong. You can filter by domain, or drill only questions that are due for review or that you missed.
+- **Today:** a daily plan built from your exam date: due reviews, a target for new questions, your weakest objective, a lab, and a weekly practice exam. It also tracks your study streak, and the Android app can send a daily reminder notification.
+- **Learn:** an in-depth lesson for each of the 25 N10-009 objectives, with key points, a real-world case study, diagrams and photos of real hardware. Each lesson links to a quiz on just that objective.
+- **Labs:** 21 hands-on exercises for the performance-based questions: identify connectors and tools from photos, match ports, complete a subnetting table, order firewall rules, put procedures in order, diagnose problems from command output, and find the misconfigured device.
+- **Quiz:** 297 original multiple-choice questions covering every N10-009 objective. Each answer comes with an explanation, an "Ask yourself" prompt and a **Go deeper** panel explaining why each wrong option is wrong. You can filter by domain, or drill only questions that are due for review or that you missed.
 - **Practice exam:** 90 questions in 90 minutes (or a 30-question mini exam), weighted by the official domain percentages. You can flag questions and jump between them, and the exam survives a reload.
+- **Drills:** flashcards, ports, subnetting, a 150-term acronym drill and a brain dump for each objective.
 - **Flashcards:** 66 key concepts with spaced review. Items you get right come back after 1, 3, 7, 14 and 30 days; misses come back tomorrow. You can type what you remember before you reveal the answer.
 - **Ports drill:** the N10-009 well-known ports, asked both ways (service to port, and port to service).
 - **Subnetting drill:** random problems asking for the network, broadcast, first and last host, host count or mask, with a worked block-size explanation.
-- **Progress:** mastery for each domain, weighted by the exam, a list of items due today, a daily routine, progress backup and restore, and a "What's new" list.
+- **Progress:** mastery for each domain, weighted by the exam, a list of items due today, score history, a daily routine, progress backup and restore, and a "What's new" list.
 
 Progress is stored on your device only. Use **Progress → Back up or move your progress** to copy it to another device or browser. The questions are original practice items, not real exam content.
 

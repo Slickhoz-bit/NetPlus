@@ -3,6 +3,8 @@ package io.github.slickhozbit.netplusstudy;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.JavascriptInterface;
@@ -76,6 +78,7 @@ public class MainActivity extends Activity {
         else web.loadUrl(START);
 
         updater.check(false);
+        Reminders.restore(this);
     }
 
     static String mime(String p) {
@@ -113,6 +116,27 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void checkForUpdates() {
             runOnUiThread(() -> updater.check(true));
+        }
+
+        @JavascriptInterface
+        public void setReminder(int hour, int minute) {
+            runOnUiThread(() -> {
+                if (Build.VERSION.SDK_INT >= 33
+                        && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 5);
+                }
+                Reminders.set(MainActivity.this, hour, minute);
+            });
+        }
+
+        @JavascriptInterface
+        public void cancelReminder() {
+            Reminders.cancel(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public String reminder() {
+            return Reminders.status(MainActivity.this);
         }
 
         @JavascriptInterface
