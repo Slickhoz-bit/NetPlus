@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' }
+
+def vp = new Properties()
+file('../version.properties').withInputStream { vp.load(it) }
+def ks = System.getenv('NPS_KEYSTORE')
+
+android {
+    namespace 'io.github.slickhozbit.netplusstudy'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.slickhozbit.netplusstudy'
+        minSdk 24
+        targetSdk 34
+        versionCode vp.getProperty('versionCode').trim().toInteger()
+        versionName vp.getProperty('versionName').trim()
+    }
+    signingConfigs {
+        release {
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('NPS_KEYSTORE_PASSWORD')
+                keyAlias 'netplus'
+                keyPassword System.getenv('NPS_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ks) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

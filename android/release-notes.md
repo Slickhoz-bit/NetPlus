@@ -1,0 +1,3 @@
+- Android app: install it like any app and study fully offline
+- Built-in updates: the app checks for new versions and installs them for you, keeping your progress
+- 202 questions covering every N10-009 objective, 66 spaced-review flashcards, a timed 90-question exam, plus ports and subnetting drills

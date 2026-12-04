@@ -1,0 +1,14 @@
+{
+  "name": "Network+ Study",
+  "short_name": "Net+ Study",
+  "description": "CompTIA Network+ N10-009 study app: quizzes, timed practice exams, spaced-review flashcards, ports and subnetting drills.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#111418",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
