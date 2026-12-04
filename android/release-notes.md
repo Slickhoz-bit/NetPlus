@@ -1,3 +1,4 @@
-- Android app: install it like any app and study fully offline, no internet needed
-- Built-in updates: the app checks for new versions and installs them for you, keeping your progress
-- 202 questions covering every N10-009 objective, 66 spaced-review flashcards, a timed 90-question exam, plus ports and subnetting drills
+- New Learn tab: in-depth lessons for all 25 N10-009 objectives, each with a real-world case study
+- Photos of real hardware (connectors, transceivers, racks, test tools) from Wikimedia Commons, credited in the app
+- Go deeper on every question explains why each wrong option is wrong and links to its lesson
+- Quiz any single objective straight from its lesson

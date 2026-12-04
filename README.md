@@ -7,7 +7,8 @@ A phone-first study app for the CompTIA Network+ **N10-009** exam. It's built ar
 
 ## What's in it
 
-- **Quiz:** 202 original multiple-choice questions covering every N10-009 objective. Each answer comes with an explanation and an "Ask yourself" prompt. You can filter by domain, or drill only questions that are due for review or that you missed.
+- **Learn:** an in-depth lesson for each of the 25 N10-009 objectives, with key points, a real-world case study and photos of real hardware. Each lesson links to a quiz on just that objective.
+- **Quiz:** 202 original multiple-choice questions covering every N10-009 objective. Each answer comes with an explanation, an "Ask yourself" prompt and a **Go deeper** panel explaining why each wrong option is wrong. You can filter by domain, or drill only questions that are due for review or that you missed.
 - **Practice exam:** 90 questions in 90 minutes (or a 30-question mini exam), weighted by the official domain percentages. You can flag questions and jump between them, and the exam survives a reload.
 - **Flashcards:** 66 key concepts with spaced review. Items you get right come back after 1, 3, 7, 14 and 30 days; misses come back tomorrow. You can type what you remember before you reveal the answer.
 - **Ports drill:** the N10-009 well-known ports, asked both ways (service to port, and port to service).
@@ -41,6 +42,12 @@ Updates only install if every APK is signed with the same key. The workflow read
 Keep a private backup of the key file. If it's lost, future versions can't update existing installs. People would then have to uninstall and reinstall, which wipes their progress (unless they back it up first). Never commit the key to this repo.
 
 The service worker (`sw.js`) is registered as `sw.js?v=<version>`, so each release gets a fresh offline cache automatically.
+
+## Photos
+
+Photos come from [Wikimedia Commons](https://commons.wikimedia.org/). `photos.json` lists each photo's Commons file name and caption. When that list changes, the build workflow runs `tools/fetch_photos.py`. The script asks the Commons API for each file's author and license, keeps only freely licensed files, saves 800px copies to `img/`, writes `img/credits.json` and commits the result. The app shows the author and license under every photo and links to the original file.
+
+To add a photo, add an entry to `photos.json` and put its `id` in a lesson's `ph` list in `index.html`.
 
 ## Saved progress
 

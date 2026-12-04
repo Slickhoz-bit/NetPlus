@@ -11,6 +11,8 @@ on:
     paths:
       - 'index.html'
       - 'android/**'
+      - 'photos.json'
+      - 'tools/**'
       - '.github/workflows/android.yml'
   workflow_dispatch:
 
@@ -32,6 +34,24 @@ jobs:
             exit 1
           fi
 
+      - name: Fetch photos from Wikimedia Commons (when the photo list changes)
+        run: |
+          want=$(cat photos.json tools/fetch_photos.py | sha256sum | cut -d' ' -f1)
+          have=$(cat img/.source-hash 2>/dev/null || true)
+          if [ "$want" != "$have" ] || [ ! -f img/credits.json ]; then
+            python3 tools/fetch_photos.py
+            echo "$want" > img/.source-hash
+            git config user.name "github-actions[bot]"
+            git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+            git add img
+            if ! git diff --cached --quiet; then
+              git commit -m "Update photos and credits from Wikimedia Commons"
+              git push
+            fi
+          else
+            echo "Photos are up to date."
+          fi
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -45,6 +65,7 @@ jobs:
         run: |
           mkdir -p android/app/src/main/assets/www
           cp index.html icon-192.png icon-512.png apple-touch-icon.png manifest.webmanifest android/app/src/main/assets/www/
+          if [ -d img ]; then cp -r img android/app/src/main/assets/www/; fi
 
       - name: Read version
         id: v

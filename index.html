@@ -58,11 +58,13 @@ h1{font-size:clamp(32px,6vw,46px)}
 nav{display:flex;gap:2px;margin-top:20px;border-bottom:1px solid var(--line)}
 nav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;min-height:44px;font-weight:600;color:var(--mut);white-space:nowrap}
 nav button[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.sh{display:none}
 @media(max-width:600px){
   .rd{text-align:left;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}.rd b{display:inline}.duel{margin:0;flex-basis:100%;text-align:left}
   .stn b,.stn small .w{display:none}.mleg{display:block}
-  nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-  nav button{padding:10px 4px;font-size:15px;text-align:center}
+  nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  nav button{padding:8px 2px;font-size:14px;text-align:center;white-space:normal;line-height:1.2}
+  .lg{display:none}.sh{display:inline}
 }
 </style>
 <div id="upd" class="upd" role="status" hidden></div>
@@ -74,11 +76,12 @@ nav button[aria-current=page]{color:var(--ink);border-color:var(--ink)}
   <div class="metro" id="metro" role="group" aria-label="Mastery by exam domain. Choose a domain to quiz it."></div>
   <p class="mleg">1&nbsp;Concepts · 2&nbsp;Implementation · 3&nbsp;Operations · 4&nbsp;Security · 5&nbsp;Troubleshooting</p>
   <nav aria-label="Study modes">
+    <button data-act="tab" data-v="learn">Learn</button>
     <button data-act="tab" data-v="quiz">Quiz</button>
     <button data-act="tab" data-v="exam" id="xtab">Exam</button>
-    <button data-act="tab" data-v="cards">Flashcards</button>
+    <button data-act="tab" data-v="cards"><span class="lg">Flashcards</span><span class="sh">Cards</span></button>
     <button data-act="tab" data-v="ports">Ports</button>
-    <button data-act="tab" data-v="subnet">Subnetting</button>
+    <button data-act="tab" data-v="subnet"><span class="lg">Subnetting</span><span class="sh">Subnet</span></button>
     <button data-act="tab" data-v="progress">Progress</button>
   </nav>
 </div></header>
@@ -131,6 +134,38 @@ main{padding-top:8px}
 .ok-t{color:var(--ok)}.bad-t{color:var(--bad)}
 </style>
 <main class="band"><div class="wrap">
+<style>
+.lgrp{margin-top:26px}
+.lgrp h3{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.lgrp h3::before{content:"";width:28px;height:8px;border-radius:4px;background:var(--c)}
+.lrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;width:100%;text-align:left;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:none;min-height:56px}
+.lrow:hover{background:var(--card)}
+.lrow b.o{grid-row:span 2;font-size:15px;font-weight:800;color:var(--ink);background:var(--card);border-left:4px solid var(--c);border-radius:6px;padding:4px 8px;align-self:center}
+.lrow span{font-weight:600}
+.lrow small{color:var(--mut);font-size:13px}
+.lhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:10px}
+.objw{color:var(--mut);margin:4px 0 0;font-size:15px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:18px 0}
+.photos figure{margin:0;background:var(--card);border-radius:12px;overflow:hidden}
+.photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.photos figcaption{padding:8px 10px 10px;font-size:14px;line-height:1.35}
+.photos .cr{display:block;margin-top:4px;font-size:13px;color:var(--mut)}
+.photos .cr a{color:inherit}
+@media(max-width:600px){.lesson .photos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}.lesson .photos figure{flex:0 0 78%;scroll-snap-align:start}.lesson .photos img{aspect-ratio:3/2}}
+.lesson p{margin:0 0 14px}
+.keyp{margin:20px 0;padding:16px 18px;border-radius:14px;background:var(--card)}
+.keyp h3,.case h3{font-size:18px;margin:0 0 8px}
+.keyp ul{margin:0;padding-left:20px}.keyp li{margin:4px 0}
+.case{margin:20px 0;padding:18px;border-radius:14px;border:2px solid var(--c)}
+.case dl{margin:0}.case dt{font-weight:800;margin-top:10px;font-size:15px}.case dd{margin:2px 0 0}
+.lnav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lnav .go{margin:0}
+details.deep{margin-top:12px;border-top:0;padding-top:0}
+details.deep summary{min-height:44px;font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+details.deep ul{margin:4px 0 8px;padding-left:20px}details.deep li{margin:6px 0;font-size:15px}
+.dh{margin:4px 0;font-size:14px;color:var(--mut)}
+</style>
+  <section id="learn" class="panel" hidden></section>
   <section id="quiz" class="panel"></section>
 
 <style>
@@ -215,7 +250,7 @@ const Q=[
 [1,"Which data center design links every access switch to every core switch for predictable east-west traffic?",["Spine and leaf","Three-tier hierarchical","Star","Bus"],"Every leaf connects to every spine, so any two servers are the same number of hops apart.","q10"],
 [1,"What does VXLAN do?",["Carries Layer 2 frames over Layer 3","Encrypts traffic between data centers","Assigns IP addresses to virtual machines","Replaces Spanning Tree in the core"],"VXLAN wraps L2 frames in UDP. Its 24-bit VNI allows about 16 million segments versus 4,094 VLANs.","q11"],
 [1,"Which concept combines SD-WAN with cloud-delivered security services?",["SASE","NFV","IPAM","QoS"],"Secure Access Service Edge = SD-WAN plus SSE (secure web gateway, CASB, ZTNA, firewall as a service).","q12"],
-[1,"Which IEEE standard is marketed as Wi-Fi 6?",["802.11ax","802.11ac","802.11n","802.11be"],"Wi-Fi 4 = 802.11n, Wi-Fi 5 = 802.11ac, Wi-Fi 6/6E = 802.11ax, Wi-Fi 7 = 802.11be.","q13"],
+[2,"Which IEEE standard is marketed as Wi-Fi 6?",["802.11ax","802.11ac","802.11n","802.11be"],"Wi-Fi 4 = 802.11n, Wi-Fi 5 = 802.11ac, Wi-Fi 6/6E = 802.11ax, Wi-Fi 7 = 802.11be.","q13"],
 [1,"Which Layer 4 protocol is connectionless, with no delivery guarantee?",["UDP","TCP","SCTP","QUIC"],"UDP has no handshake or acknowledgments, which suits DNS queries, VoIP and streaming. TCP, SCTP and QUIC all add reliable delivery.","q14"],
 [1,"Traffic sent to an anycast address goes where?",["The nearest host sharing that address","Every host on the local subnet","All hosts that joined the group","One specific host chosen by the sender"],"Anycast routes to the closest member. Broadcast = all, multicast = group, unicast = one.","q15"],
 [2,"Which routing protocol is a link-state interior gateway protocol?",["OSPF","RIP","BGP","EIGRP"],"OSPF floods link-state advertisements and runs the SPF algorithm. RIP is distance-vector, BGP path-vector, EIGRP advanced distance-vector (hybrid).","q16"],
@@ -285,11 +320,11 @@ const Q=[
 [1,"In a cloud VPC, what lets private instances reach the internet for updates without accepting inbound connections?",["NAT gateway","Internet gateway","Transit gateway","Security group"],"A NAT gateway allows outbound-only internet access for private subnets. An internet gateway gives public subnets two-way access.","q80"],
 [1,"Which device works at Layer 1 and repeats incoming signals out of every port?",["Hub","Switch","Router","Bridge"],"A hub has no forwarding logic, so every device shares one collision domain.","q81"],
 [1,"Which TCP flag opens a new connection?",["SYN","FIN","RST","PSH"],"SYN starts the handshake; FIN closes gracefully; RST aborts.","q82"],
-[1,"Which Wi-Fi band reaches farthest but has the fewest channels and the most interference?",["2.4 GHz","5 GHz","6 GHz","60 GHz"],"Lower frequencies travel farther and pass walls better, but 2.4 GHz is crowded and shared with microwaves and Bluetooth.","q83"],
+[2,"Which Wi-Fi band reaches farthest but has the fewest channels and the most interference?",["2.4 GHz","5 GHz","6 GHz","60 GHz"],"Lower frequencies travel farther and pass walls better, but 2.4 GHz is crowded and shared with microwaves and Bluetooth.","q83"],
 [1,"Which hot-swappable transceiver module supports 10 Gbps?",["SFP+","SFP","RJ45","BNC"],"SFP is typically 1 Gbps, SFP+ 10 Gbps, QSFP+ 40 Gbps.","q84"],
 [1,"What is the IPv6 loopback address?",["::1","fe80::1","::","127::1"],"::1 is the IPv6 loopback. :: (all zeros) is the unspecified address.","q85"],
 [2,"A router has routes to 10.0.0.0/8, 10.1.0.0/16 and 10.1.1.0/24. Which one does it use for 10.1.1.50?",["10.1.1.0/24","10.0.0.0/8","10.1.0.0/16","The one with the lowest metric"],"Routers choose the most specific (longest prefix) match first, before comparing AD or metric.","q86"],
-[2,"Which device spreads incoming client requests across several servers?",["Load balancer","Proxy server","Layer 2 switch","IDS"],"Load balancers improve availability and performance, often with health checks and a virtual IP.","q87"],
+[1,"Which device spreads incoming client requests across several servers?",["Load balancer","Proxy server","Layer 2 switch","IDS"],"Load balancers improve availability and performance, often with health checks and a virtual IP.","q87"],
 [2,"Which 5 GHz feature makes an AP leave a channel when it detects radar?",["DFS","Band steering","MU-MIMO","Channel bonding"],"Dynamic Frequency Selection channels are shared with radar; APs must move off them when radar is detected (part of 802.11h).","q88"],
 [2,"Combining 20 MHz channels into 40, 80 or 160 MHz to raise throughput is called what?",["Channel bonding","Band steering","Beamforming","Roaming"],"Wider channels carry more data but leave fewer non-overlapping channels.","q89"],
 [1,"Which small fiber connector uses a push-pull latch and is common on SFP modules?",["LC","ST","SC","F-type"],"LC is small form-factor. ST is a bayonet twist-lock, SC is a larger square push-pull, and F-type is coaxial.","q90"],
@@ -499,9 +534,407 @@ const P=[
 ["SIP","5060, 5061","TCP/UDP","VoIP call setup (5061 over TLS)"]];
 
 
-const VER="1.3.0";
+// Lessons: one per N10-009 objective.
+// {o: objective, d: domain, t: short title, obj: official objective wording, p: paragraphs, k: key points,
+//  cs: case study {t: title, s: situation, i: investigation, r: resolution, l: lesson}, ph: photo ids}
+const L1=[
+{o:"1.1",d:1,t:"The OSI model",obj:"Explain concepts related to the OSI reference model",
+p:["The OSI model splits networking into seven layers so you can reason about one job at a time. From the bottom: Physical (1) moves bits as electrical, light or radio signals; Data link (2) frames those bits and uses MAC addresses to deliver them across one network segment; Network (3) adds logical IP addresses and routes packets between networks; Transport (4) carries conversations between applications using port numbers, with TCP adding reliability; Session (5) sets up and tears down sessions; Presentation (6) handles formatting, compression and encryption; Application (7) is where protocols such as HTTP, DNS and SMTP live.",
+"Each layer wraps the data from the layer above with its own header. This is called encapsulation. An HTTP request becomes a TCP segment (with source and destination ports), then an IP packet (with source and destination IP addresses), then an Ethernet frame (with MAC addresses and a frame check sequence), and finally bits on the wire. The receiving host reverses the process, which is de-encapsulation. The names of these units are called PDUs: bits, frames, packets, segments (or UDP datagrams) and data.",
+"The model matters most in troubleshooting. If a link light is off, you have a Layer 1 problem; no amount of DNS work will help. If a host can ping an IP address but not a name, Layers 1 to 3 work and the issue is higher up. Devices are also described by layer: hubs and cables are Layer 1, switches and bridges Layer 2, routers Layer 3, and firewalls or load balancers may work at Layers 3, 4 or 7."],
+k:["Layers 1–7: Physical, Data link, Network, Transport, Session, Presentation, Application","PDUs: bits (L1), frames (L2), packets (L3), segments/datagrams (L4), data (L5–7)","Switches forward by MAC (L2); routers forward by IP (L3)","TCP = connection-oriented and reliable; UDP = connectionless and fast","TLS encryption is usually mapped to Presentation (L6) on the exam","Troubleshoot bottom-up or top-down, but always by layer"],
+cs:{t:"The “internet is down” ticket",s:"A branch office reports that “the internet is down”. Users can't open any websites.",i:"The technician works up the stack. Link lights on the PCs and switch are green (L1 fine). The switch MAC table shows the PCs (L2 fine). Pinging the gateway and 8.8.8.8 works (L3 fine). But nslookup for any name times out.",r:"The office's DHCP scope had been edited and now handed out a DNS server address that no longer existed. Fixing the scope's DNS option and renewing leases restored browsing.",l:"Working layer by layer turned a vague complaint into a precise fault in minutes, and avoided replacing hardware that was fine."},
+ph:[]},
+{o:"1.2",d:1,t:"Appliances, applications and functions",obj:"Compare and contrast networking appliances, applications, and functions",
+p:["Networks are built from a handful of appliance types. Routers connect different IP networks and choose paths. Switches connect devices inside a network and forward frames by MAC address; a Layer 3 switch can also route between VLANs. Firewalls enforce policy on what traffic may pass, from simple port and address rules up to next-generation firewalls that inspect applications and users. IDS and IPS watch for attack signatures or anomalies; an IDS only alerts, while an IPS sits inline and can block.",
+"Load balancers spread client requests across several servers, check server health and often terminate TLS. Proxies make requests on behalf of clients (forward proxy) or sit in front of servers (reverse proxy) to cache, filter or hide internal servers. Network-attached storage (NAS) shares files over the network with protocols such as SMB or NFS; a storage area network (SAN) presents block storage over Fibre Channel or iSCSI. Wireless access points bridge Wi-Fi clients onto the wired LAN, and wireless LAN controllers manage many lightweight APs centrally.",
+"Many of these functions are now delivered as software: virtual appliances, cloud firewalls and content delivery networks (CDNs) that cache content close to users. VPN concentrators terminate many remote-access or site-to-site tunnels. QoS marks and prioritizes delay-sensitive traffic such as voice. Time to live (TTL) limits how long a packet or cached record lives, which stops routing loops from circulating forever and keeps DNS caches fresh."],
+k:["Router = between networks (L3); switch = within a network (L2)","IDS alerts out of band; IPS blocks inline","Load balancer: spreads load, health checks, often a virtual IP","Forward proxy serves clients; reverse proxy protects servers","NAS = file storage (SMB/NFS); SAN = block storage (FC/iSCSI)","CDN caches content near users to cut latency"],
+cs:{t:"Black Friday web outage",s:"An online store's single web server crashed every time a promotion started, costing sales.",i:"Monitoring showed CPU at 100% and thousands of concurrent TLS handshakes on one box. Static images made up most of the traffic.",r:"The team added a load balancer with a virtual IP in front of three web servers, with health checks to remove a failed server automatically, and moved images to a CDN. The next promotion ran with every server under 40% CPU.",l:"Scaling out behind a load balancer and offloading static content to a CDN beats buying one bigger server, and it removes a single point of failure."},
+ph:["rack"]},
+{o:"1.3",d:1,t:"Cloud concepts and connectivity",obj:"Summarize cloud concepts and connectivity options",
+p:["Cloud services come in three main service models. In SaaS you simply use the application (email, CRM). In PaaS you deploy your code onto a platform the provider runs. In IaaS you rent virtual machines, storage and networks and manage everything from the operating system up. The deployment model describes who uses the cloud: public (shared provider infrastructure), private (dedicated to one organization) or hybrid (a mix, connected together).",
+"Inside a public cloud you build a virtual private cloud (VPC) with subnets, route tables and gateways. An internet gateway gives public subnets two-way internet access; a NAT gateway lets private subnets reach out for updates without accepting inbound connections. Security groups act like stateful firewalls on each instance, while network ACLs are stateless filters on a subnet. Network functions virtualization (NFV) runs routers, firewalls and load balancers as software, which is how most cloud networking is delivered.",
+"To connect an office or data center to the cloud you can use a site-to-site VPN over the internet, which is quick and cheap but shares the internet's variable performance, or a dedicated private circuit (Direct Connect, ExpressRoute and similar) for steady latency and bandwidth. Key cloud traits include elasticity (scale up and down with demand), scalability, and multitenancy, where many customers share the same physical hardware while being logically isolated."],
+k:["SaaS uses an app; PaaS deploys code; IaaS manages VMs from the OS up","Public, private and hybrid are the N10-009 deployment models","Internet gateway = two-way for public subnets; NAT gateway = outbound only","Security groups are stateful; network ACLs are stateless","VPN over internet vs dedicated direct connection","Elasticity and multitenancy are defining cloud traits"],
+cs:{t:"The database that was on the internet",s:"A startup moved to IaaS. A month later an audit found its database server had a public IP address and port 1433 open to the world.",i:"The database had been placed in a public subnet with a route to the internet gateway, and its security group allowed 0.0.0.0/0 to reach it.",r:"The team moved the database to a private subnet, gave it outbound-only access through a NAT gateway for patches, and limited its security group to the application servers' group.",l:"In the cloud, the subnet's route table decides whether something is public. Put data tiers in private subnets and allow only the traffic each tier needs."},
+ph:[]},
+{o:"1.4",d:1,t:"Ports, protocols and traffic types",obj:"Explain common networking ports, protocols, services, and traffic types",
+p:["Applications are identified by port numbers on top of TCP or UDP. You must know the common ones: FTP 20/21, SSH and SFTP 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, TFTP 69, HTTP 80, NTP 123, SNMP 161/162, LDAP 389, HTTPS 443, SMB 445, syslog 514, SMTP submission with TLS 587, LDAPS 636, SQL Server 1433, RDP 3389 and SIP 5060/5061. Use the Ports tab to drill them both ways.",
+"Know which transport each uses and why. TCP sets up a connection with a three-way handshake (SYN, SYN-ACK, ACK), numbers and acknowledges segments, and retransmits losses, so it suits web, email and file transfer. UDP just sends, which suits DNS queries, DHCP, VoIP, streaming and SNMP where speed matters more than retransmission. Other IP protocols include ICMP (ping and error messages), GRE (generic tunneling) and the IPsec protocols AH and ESP.",
+"Traffic is also described by how many receivers it has. Unicast goes to one host. Broadcast goes to every host on the local network and is stopped by routers. Multicast goes to a group of hosts that have joined, which is efficient for video or routing updates. Anycast sends to the nearest of several hosts sharing an address, which is how global DNS and CDNs route users to a nearby server."],
+k:["Secure versions: SSH 22 replaces Telnet 23; HTTPS 443 replaces HTTP 80; LDAPS 636 replaces LDAP 389","UDP: DNS queries, DHCP, TFTP, NTP, SNMP, syslog","TCP handshake: SYN → SYN-ACK → ACK","ICMP has no ports; ping and traceroute use it","Unicast one, broadcast all, multicast group, anycast nearest","DNS uses TCP 53 for zone transfers and large responses"],
+cs:{t:"The phones that wouldn't register",s:"After a firewall replacement, desk phones at a clinic showed “Registration failed”, though PCs worked fine.",i:"The new firewall's outbound policy allowed only TCP 80 and 443. A packet capture showed phones sending SIP to UDP 5060 and getting no reply.",r:"The admin added rules for SIP (UDP/TCP 5060, TLS 5061) to the hosted phone provider plus the provider's RTP media port range, and the phones registered within a minute.",l:"Firewall migrations break whatever isn't documented. Knowing the ports and transports each service needs lets you write precise rules instead of opening everything."},
+ph:[]},
+{o:"1.5",d:1,t:"Transmission media and transceivers",obj:"Compare and contrast transmission media and transceivers",
+p:["Copper twisted pair is the everyday LAN cable. Cat 5e supports 1 Gbps, Cat 6 supports 10 Gbps up to about 55 m, Cat 6a supports 10 Gbps for the full 100 m, and Cat 8 reaches 25 or 40 Gbps over short 30 m data center runs. Shielded cable (STP) resists electromagnetic interference. Plenum-rated jackets are required in air-handling spaces because they give off less toxic smoke. Cables end in RJ45 (8P8C) connectors wired to T568A or T568B; the same standard on both ends makes a straight-through cable.",
+"Fiber carries light and is immune to EMI. Single-mode fiber has a thin core and uses lasers to reach many kilometers; multimode fiber has a wider core and is used for shorter runs inside buildings. Common connectors are LC (small, push-pull, used on most SFP modules), SC (square, push-pull), ST (round, bayonet twist) and MPO (12 or more fibers in one ferrule for 40/100 Gbps parallel optics). Coaxial cable with F-type connectors still delivers cable internet, and RJ11 connects phone lines and DSL.",
+"Switch and router ports often accept pluggable transceivers. SFP is typically 1 Gbps, SFP+ 10 Gbps, QSFP+ 40 Gbps and QSFP28 100 Gbps. Both ends of a link must match in fiber type, wavelength and speed. For very short rack runs, direct attach copper (DAC, or twinax) cables have the transceivers built in. Wireless media include Wi-Fi, cellular (4G/5G) and satellite, where geostationary links have high latency while low-earth-orbit service is much faster."],
+k:["Cat 5e 1G; Cat 6 10G to 55 m; Cat 6a 10G to 100 m; Cat 8 40G to 30 m","Copper Ethernet limit: 100 m per run","Single-mode = long distance, laser; multimode = shorter, cheaper optics","LC, SC, ST, MPO for fiber; RJ45 copper; F-type coax; RJ11 phone","SFP 1G, SFP+ 10G, QSFP+ 40G, QSFP28 100G; ends must match","Plenum jacket for air-handling spaces"],
+cs:{t:"The new building link that never came up",s:"A school ran fiber to a new classroom block, but the link between the two switches stayed dark.",i:"Both SFPs were seated and the fiber passed a light test. Reading the labels showed one end was a 1000BASE-LX single-mode SFP and the other a 1000BASE-SX multimode SFP, on a multimode cable.",r:"Replacing the LX module with an SX module matched the optics to the multimode fiber, and the link came up at 1 Gbps.",l:"Fiber links need matching transceivers and the right fiber type end to end. Check module part numbers before blaming the cable."},
+ph:["rj45","lc","sc","st","mpo","fconn","sfp"]},
+{o:"1.6",d:1,t:"Topologies, architectures and types",obj:"Compare and contrast network topologies, architectures, and types",
+p:["Topology describes how nodes connect. In a star, every device connects to a central switch, which is easy to manage but makes the switch a single point of failure. A full mesh connects every node to every other node for maximum redundancy, at the cost of n(n−1)/2 links; a partial mesh adds redundancy only where it matters. Hub-and-spoke connects branches through a central site, common for WANs. Point-to-point links join exactly two sites, and hybrid topologies combine several of these.",
+"Enterprise campuses traditionally use a three-tier hierarchy: access switches for end devices, distribution switches that aggregate them and apply policy, and a fast core. Smaller sites often use a collapsed core, merging core and distribution into one layer. Data centers have moved to spine-and-leaf: every leaf (top-of-rack) switch connects to every spine switch, so any server is the same number of hops from any other, which suits heavy east-west (server-to-server) traffic. North-south traffic is traffic entering or leaving the data center.",
+"Networks are also classified by size and purpose: PAN, LAN, WLAN, MAN, WAN, SAN and the like. Software-defined networking (SDN) separates the control plane, which decides where traffic should go, from the data plane, which forwards it, with a management plane for configuration. A central SDN controller programs many devices, making the network easier to automate."],
+k:["Star: simple, central single point of failure","Full mesh: most redundancy, n(n−1)/2 links","Three-tier: core, distribution, access; collapsed core merges two","Spine-and-leaf: predictable hops for east-west traffic","Hub-and-spoke WANs route branch-to-branch through the hub","SDN: separate control, data and management planes"],
+cs:{t:"Slow backups in the server room",s:"A company's nightly backups between servers in different racks took nine hours and overlapped the workday.",i:"Traffic between racks crossed an oversubscribed three-tier path: access to distribution to core and back down. The distribution uplinks were saturated by east-west backup traffic.",r:"During a refresh, the data center was rebuilt as spine-and-leaf with 25 Gbps leaf uplinks to two spines. Every rack was now two hops from every other, and backups finished in under three hours.",l:"Choose topology by traffic pattern. Campus designs suit north-south user traffic; spine-and-leaf suits heavy server-to-server traffic."},
+ph:["dc"]},
+{o:"1.7",d:1,t:"IPv4 addressing",obj:"Given a scenario, use appropriate IPv4 network addressing",
+p:["An IPv4 address is 32 bits, split into a network part and a host part by the subnet mask. CIDR notation counts the network bits: /24 means 255.255.255.0. The number of usable hosts is 2 to the power of the host bits, minus 2 for the network address and the broadcast address, so a /26 (6 host bits) gives 64 − 2 = 62 hosts. Point-to-point links often use /30 (2 hosts) or /31.",
+"To subnet quickly, find the interesting octet, where the mask is neither 255 nor 0, and compute the block size as 256 minus the mask value. For 172.16.5.130/27, the mask is 255.255.255.224, the block size is 32, and 130 falls in the 128–159 block. So the network is 172.16.5.128, the broadcast is 172.16.5.159, and usable hosts run .129 to .158. Variable-length subnet masking (VLSM) lets you size each subnet to its need, such as /30 for links and /24 for user VLANs.",
+"Know the special ranges. RFC 1918 private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16; they need NAT to reach the internet. 127.0.0.0/8 is loopback, 169.254.0.0/16 is APIPA (self-assigned when DHCP fails), 100.64.0.0/10 is carrier-grade NAT space, and 224–239 is multicast. The old classes (A, B, C) still appear in questions, but routing today is classless."],
+k:["Hosts = 2^(host bits) − 2","Block size = 256 − mask value in the interesting octet","/24 254 hosts, /25 126, /26 62, /27 30, /28 14, /29 6, /30 2","Private: 10/8, 172.16/12, 192.168/16","169.254/16 = APIPA = DHCP failed","VLSM: size each subnet to fit"],
+cs:{t:"The VLAN that ran out of addresses",s:"A hospital floor added 40 new wireless vital-sign monitors. Half of them never got an IP address.",i:"The floor's VLAN was 10.20.30.0/26, which has only 62 usable addresses, and the DHCP scope was already 80% used by workstations and phones.",r:"The team re-addressed the floor as 10.20.30.0/24 (254 hosts), updated the gateway's subnet mask, and widened the DHCP scope, with an exclusion range for printers. Every monitor got a lease.",l:"Plan subnets for growth, and check DHCP scope use before adding devices. Getting the subnet maths right in design avoids outages later."},
+ph:[]},
+{o:"1.8",d:1,t:"Modern network environments",obj:"Summarize evolving use cases for modern network environments",
+p:["Software-defined WAN (SD-WAN) builds a smart overlay across whatever links a site has: broadband, LTE or MPLS. It is application-aware, steering voice down the cleanest path and bulk traffic down the cheapest; transport-agnostic; centrally managed; and supports zero-touch provisioning, where a new branch router configures itself from the controller when plugged in. VXLAN extends Layer 2 segments across a Layer 3 network using a 24-bit VNI, allowing about 16 million segments instead of 4,094 VLANs.",
+"Zero trust architecture (ZTA) assumes no user or device is trusted just because it is inside the network. Every request is authenticated, authorized and checked against policy, with least-privilege access. SASE (Secure Access Service Edge) delivers networking and security together from the cloud: SD-WAN plus SSE, which includes a secure web gateway, a cloud access security broker (CASB), zero trust network access (ZTNA) and firewall as a service.",
+"Infrastructure as code (IaC) manages network configuration as files in source control, applied by automation such as playbooks and templates. Branching and review let changes be tested before they reach production, and automated checks catch configuration drift. IPv6 adoption continues because IPv4 addresses are exhausted. Transition methods are dual stack (running both), tunneling (carrying IPv6 inside IPv4) and NAT64 with DNS64 (translating between them)."],
+k:["SD-WAN: application-aware, transport-agnostic, central policy, zero-touch provisioning","VXLAN: L2 over L3, 24-bit VNI, about 16 million segments","Zero trust: never trust by location; verify every request","SASE = SD-WAN + SSE (SWG, CASB, ZTNA, FWaaS)","IaC: configs in source control, playbooks, drift detection","IPv6 transition: dual stack, tunneling, NAT64"],
+cs:{t:"Thirty branches, one engineer",s:"A retail chain's lone network engineer spent days configuring each new store's router by hand, and configs slowly diverged.",i:"Comparing configs found dozens of one-off differences (configuration drift) and two stores with an old, vulnerable firmware.",r:"The chain adopted SD-WAN with zero-touch provisioning and kept golden templates in a Git repository. New stores now came online by plugging in the router, and a nightly job flagged any drift from the template.",l:"Automation and IaC turn networking from repetitive typing into reviewed, repeatable changes, with fewer mistakes and faster rollouts."},
+ph:[]}
+];
+const L2=[
+{o:"2.1",d:2,t:"Routing technologies",obj:"Explain characteristics of routing technologies",
+p:["Routers forward packets using a routing table. Each entry comes from a directly connected network, a static route typed by an admin, or a dynamic routing protocol. When more than one route matches, the router first picks the longest prefix match (the most specific route). Only when two sources offer the same prefix does it compare administrative distance (AD): connected 0, static 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120, iBGP 200. The lowest AD wins, and within one protocol the lowest metric wins.",
+"Dynamic protocols fall into families. RIP is distance-vector and counts hops. OSPF is link-state: routers flood link-state advertisements, build a full map and run the shortest path first algorithm, using cost based on bandwidth. EIGRP is an advanced distance-vector (hybrid) protocol. These are interior gateway protocols used inside one organization. BGP is the path-vector exterior gateway protocol that connects autonomous systems across the internet.",
+"Network address translation (NAT) maps private addresses to public ones; port address translation (PAT, or NAT overload) lets many hosts share one public IP by tracking source ports. First hop redundancy protocols such as VRRP and HSRP let two routers share a virtual IP (VIP) as the default gateway, so hosts keep working if one router fails. A router on a stick uses 802.1Q subinterfaces on one physical port to route between VLANs."],
+k:["Longest prefix match first, then AD, then metric","AD: connected 0, static 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120","OSPF link-state; RIP distance-vector; EIGRP hybrid; BGP path-vector","PAT = many private hosts to one public IP via ports","FHRP (VRRP/HSRP) = shared virtual gateway IP","Subinterfaces = router on a stick"],
+cs:{t:"The backup link that stole all the traffic",s:"A company added a cheap broadband VPN as a backup to its MPLS WAN. The next morning, all branch traffic was crawling over the VPN.",i:"The MPLS routes were learned by OSPF (AD 110), while the admin had added static routes (AD 1) pointing at the VPN for the same prefixes. The static routes won every time.",r:"The admin turned the static routes into floating static routes with an AD of 250, higher than OSPF's. They now sat unused unless the OSPF routes disappeared, which a failover test confirmed.",l:"Administrative distance decides between sources. A backup static route needs an AD higher than the primary protocol's to float behind it."},
+ph:[]},
+{o:"2.2",d:2,t:"Switching technologies",obj:"Given a scenario, configure switching technologies and features",
+p:["VLANs split one physical switch into separate broadcast domains. Access ports belong to one VLAN and carry untagged frames for end devices. Trunk ports carry many VLANs between switches, adding an 802.1Q tag with a 12-bit VLAN ID (1–4094); the native VLAN crosses the trunk untagged, so both ends must agree on it. A voice VLAN separates IP phone traffic on the same access port so QoS can prioritize it. Traffic between VLANs needs a router or a Layer 3 switch with switch virtual interfaces (SVIs).",
+"Redundant links between switches would create loops, so Spanning Tree Protocol (802.1D) blocks some ports. Switches elect a root bridge (the lowest bridge ID, which is priority then MAC address), and each port becomes root, designated or blocked. Rapid STP (802.1w) converges in seconds. Set bridge priority so your core switch is root, not an old closet switch. Link aggregation (LACP, 802.3ad/802.1AX) bundles several ports into one logical link for bandwidth and redundancy, without STP blocking them.",
+"Interface settings matter too. Speed and duplex must match on both ends: both auto-negotiate, or both hard-coded the same. A mismatch causes late collisions and poor throughput. Jumbo frames (MTU around 9000) reduce overhead for storage traffic, but every device in the path must support them. Port mirroring (SPAN) copies traffic to a monitoring port, and PoE supplies power to phones, APs and cameras over the data cable."],
+k:["Access port = one untagged VLAN; trunk = many tagged VLANs","802.1Q tag: 12-bit VLAN ID; native VLAN is untagged","SVI = routed VLAN interface on a Layer 3 switch","STP root bridge = lowest bridge ID; RSTP = 802.1w","LACP bundles links into a port channel","Match speed/duplex; jumbo frames need end-to-end support"],
+cs:{t:"Monday morning broadcast storm",s:"An office network collapsed every few minutes after a contractor added a small unmanaged switch under a desk.",i:"The contractor had plugged both ends of a patch cable into the little switch's ports and the wall jacks, creating a loop. The access ports had PortFast enabled but no BPDU guard, and the unmanaged switch didn't run STP.",r:"The admin removed the loop, then enabled BPDU guard on all access ports so any port receiving spanning-tree frames would err-disable itself. A repeat test shut down only the offending port.",l:"STP protects switch-to-switch links, but access ports need BPDU guard so a single misplaced cable can't take down the floor."},
+ph:["rack"]},
+{o:"2.3",d:2,t:"Wireless devices and technologies",obj:"Given a scenario, select and configure wireless devices and technologies",
+p:["Wi-Fi standards: 802.11n (Wi-Fi 4), 802.11ac (Wi-Fi 5), 802.11ax (Wi-Fi 6, and 6E in the 6 GHz band) and 802.11be (Wi-Fi 7). 2.4 GHz reaches farthest but has only three non-overlapping channels in North America (1, 6 and 11) and shares airspace with Bluetooth and microwaves. 5 GHz has many more channels, some of which use DFS and must be vacated when radar is detected (802.11h). 6 GHz offers wide, clean channels. Channel bonding combines 20 MHz channels into 40, 80 or 160 MHz for speed, at the cost of fewer non-overlapping channels.",
+"An SSID is the network name, a BSSID is one AP radio's MAC address, and an ESS (ESSID) is one SSID spread across many APs so clients can roam. Modes include infrastructure (through an AP), ad hoc (device to device), mesh (APs link to each other wirelessly) and point-to-point bridges. Autonomous APs are configured one by one; lightweight APs are managed by a wireless LAN controller. Antennas are omnidirectional for general coverage or directional (Yagi, parabolic) to focus a beam.",
+"For security, WPA2 uses AES-CCMP, and WPA3 adds SAE for Personal mode, which resists offline password guessing. Enterprise mode uses 802.1X with a RADIUS server so every user has their own credentials. Guest networks usually use a captive portal and are isolated from internal networks. A site survey, both before installation and after, checks coverage, signal strength (RSSI), signal-to-noise ratio and interference."],
+k:["2.4 GHz: range, channels 1/6/11; 5 GHz: capacity, DFS; 6 GHz: Wi-Fi 6E","SSID name, BSSID radio MAC, ESS = SSID across many APs","Lightweight APs + controller vs autonomous APs","WPA3-Personal = SAE; Enterprise = 802.1X + RADIUS","Captive portal for guest access","Survey: RSSI, SNR, interference, channel plan"],
+cs:{t:"The warehouse scanners that kept dropping",s:"Handheld barcode scanners in a warehouse lost their connection when pickers walked down certain aisles.",i:"A survey with a Wi-Fi analyzer showed every AP set to channel 6 at full power, causing co-channel interference, and a gap in coverage between metal shelving rows where RSSI fell below −80 dBm.",r:"The team re-planned channels across 1, 6 and 11 on 2.4 GHz, moved the scanners to 5 GHz where they supported it, lowered AP power, and added two APs at the end of the shelving aisles. Roaming became seamless.",l:"Coverage problems are solved by survey data, not by turning power up. A clean channel plan and the right AP placement beat louder radios."},
+ph:["ap"]},
+{o:"2.4",d:2,t:"Physical installations",obj:"Explain important factors of physical installations",
+p:["Structured cabling has a clear layout. The main distribution frame (MDF) is the central room where WAN circuits, the core and building backbone cabling meet; intermediate distribution frames (IDFs) serve each floor or area. Horizontal runs from wall jacks end on patch panels (or 110 punch-down blocks for voice), and short patch cords connect panel ports to switch ports. Good labeling, color coding and cable management make moves and troubleshooting fast.",
+"Equipment lives in 19-inch racks, measured in rack units (1U = 1.75 inches). Arrange racks in hot and cold aisles: devices draw cool air from the cold aisle and exhaust into the hot aisle. Match each device's port-side intake or exhaust to the aisle layout, and use blanking panels so hot air can't recirculate. Monitor temperature and humidity: too dry risks static discharge, too humid risks condensation. Data centers use clean-agent gas fire suppression rather than sprinklers where possible.",
+"Power needs planning. Power distribution units (PDUs) feed rack equipment and can often be monitored remotely. An uninterruptible power supply (UPS) gives instant battery power during short outages and bridges the gap until a generator starts. Dual power supplies fed from separate circuits remove a single point of failure. Physical security, such as locked racks, badge access and cameras, protects all of it."],
+k:["MDF = central; IDFs = per floor or area","Patch panels terminate horizontal cabling; 110 blocks for voice","1U = 1.75 inches; 19-inch racks","Hot/cold aisles, blanking panels, port-side intake/exhaust","Humidity: low = static, high = condensation","UPS bridges to the generator; PDUs distribute power"],
+cs:{t:"The closet that cooked its switches",s:"Switches in an IDF closet kept rebooting every afternoon, and one power supply failed outright.",i:"The closet had no cooling, the door was kept shut, and the switches were mounted backwards, exhausting into each other's intakes. Temperature logs showed 41 °C at 3 p.m.",r:"Facilities added a vented door and a small ducted AC unit. The switches were remounted with consistent airflow direction, blanking panels were fitted, and SNMP temperature alerts were set at 30 °C. The reboots stopped.",l:"Physical installation is part of network reliability. Airflow, power and monitoring prevent faults that look like software bugs."},
+ph:["rack","messy","dc","ups","punch","block110"]}
+];
+
+const L3=[
+{o:"3.1",d:3,t:"Processes and procedures",obj:"Explain the purpose of organizational processes and procedures",
+p:["Good documentation is the foundation of a stable network. It includes physical diagrams (where devices and cables are), logical diagrams (subnets, VLANs and routing), rack diagrams, cable maps, IP address management (IPAM) records, an asset inventory with warranty dates, and service-level agreements (SLAs) with providers. A baseline records normal performance so you can spot anomalies, and a golden configuration is the approved standard every device should match.",
+"Change management keeps changes from causing outages. A change request describes what will change, why, the risk, the test plan and the rollback plan. It is reviewed and approved, often by a change advisory board, scheduled in a maintenance window, and documented afterwards. Configuration management backs up device configs and detects drift from the golden config.",
+"Every device has a lifecycle: procurement, deployment, maintenance and decommissioning. Track firmware and software versions, and watch vendor dates. End of sale means you can no longer buy the product; end of support (end of life) means no more patches, so plan a replacement. When decommissioning, wipe or destroy storage and update the inventory."],
+k:["Physical vs logical diagrams; rack diagrams; cable maps","IPAM, asset inventory, SLAs","Baseline = normal; golden config = approved standard","Change management: request, review, approve, schedule, rollback plan","End of sale vs end of support","Decommission: sanitize, update records"],
+cs:{t:"The Friday change with no way back",s:"An admin pushed a new ACL to the core switch on a Friday evening without a change ticket. The finance VLAN lost access to the ERP system all weekend.",i:"No one knew what had changed, and there was no backup of the previous config. It took Monday morning to find the ACL line and work out what it should have been.",r:"The team rebuilt the ACL from memory and old diagrams, then introduced mandatory change requests with rollback steps and automatic nightly config backups.",l:"Change management isn't paperwork for its own sake. A rollback plan and a config backup would have turned a lost weekend into a two-minute fix."},
+ph:[]},
+{o:"3.2",d:3,t:"Network monitoring",obj:"Given a scenario, use network monitoring technologies",
+p:["SNMP is the classic monitoring protocol. A manager polls agents on UDP 161 for values identified by OIDs, which are defined in the MIB, and agents send unsolicited traps to UDP 162 when something happens. SNMPv1 and v2c use plaintext community strings; SNMPv3 adds users, authentication and encryption, so use v3. Flow data (NetFlow, sFlow, IPFIX) summarizes conversations: who talked to whom, on which ports and how much, which is ideal for spotting top talkers.",
+"Syslog sends log messages to a central server, tagged with a severity from 0 (Emergency) to 7 (Debug). A SIEM collects logs from many sources, correlates events and raises alerts. Packet captures with a protocol analyzer, fed from a SPAN port or a network tap, show exactly what is on the wire. API integrations let monitoring tools pull data from cloud services and controllers.",
+"Monitor the right metrics: interface utilization, errors and discards, latency, jitter, packet loss, CPU and memory, and environmental readings such as temperature. Compare against your baseline, set thresholds with alerts, and keep logs long enough for audits and investigations."],
+k:["SNMP: polls UDP 161, traps UDP 162; use SNMPv3","OIDs defined in the MIB","NetFlow/sFlow/IPFIX = traffic metadata, top talkers","Syslog severity 0 Emergency … 7 Debug","SIEM correlates logs from many sources","SPAN port or tap for packet capture"],
+cs:{t:"Why is the WAN full at 2 a.m.?",s:"A company's WAN link to its data center showed 95% utilization every night, slowing backups.",i:"SNMP graphs showed the link was full but not why. Enabling NetFlow on the branch router revealed one workstation sending gigabytes to an unfamiliar overseas IP on TCP 443 each night.",r:"The security team isolated the PC and found data-exfiltration malware. After cleanup, they added NetFlow-based alerts for unusual volumes to external addresses.",l:"SNMP tells you how much; flow data tells you who and what. Use them together, and remember monitoring is a security tool as well."},
+ph:[]},
+{o:"3.3",d:3,t:"Disaster recovery",obj:"Explain disaster recovery (DR) concepts",
+p:["Disaster recovery starts with two business decisions. The recovery point objective (RPO) is how much data, measured in time, you can afford to lose; it drives backup frequency. The recovery time objective (RTO) is how quickly service must be restored; it drives the recovery design. Mean time between failures (MTBF) and mean time to repair (MTTR) describe how reliable components are and how fast they get fixed.",
+"Recovery sites trade cost for speed. A hot site mirrors production and can take over almost immediately. A warm site has hardware and connectivity but needs data restored. A cold site is just space, power and cooling. Cloud-based DR can spin up resources on demand. High availability designs remove single points of failure: active-active clusters use all members at once, while active-passive keeps a standby ready to take over.",
+"Plans only work if they're tested. Tabletop exercises walk the team through a scenario on paper; validation tests actually fail over systems. Back up configs and data, keep an offline or immutable copy to survive ransomware, and document who does what. A business continuity plan keeps the business running during a disruption; a disaster recovery plan restores IT systems after one."],
+k:["RPO = acceptable data loss (time); RTO = time to restore","MTBF = time between failures; MTTR = time to repair","Hot ready now; warm needs data; cold is space and power","Active-active uses all nodes; active-passive keeps a standby","Tabletop vs validation (live failover) tests","BCP keeps business running; DRP restores IT"],
+cs:{t:"The backup that couldn't be restored",s:"A law firm's file server was hit by ransomware. Its nightly backups went to a NAS on the same network.",i:"The ransomware had encrypted the NAS share too. The only clean copy was a monthly offline backup, three weeks old, far beyond the firm's stated RPO of 24 hours.",r:"The firm restored from the offline copy and recreated three weeks of work from email. Afterwards it added immutable cloud backups taken every four hours and ran quarterly restore tests.",l:"An RPO is a promise you must design for. Keep at least one backup copy offline or immutable, and prove you can restore it."},
+ph:["ups"]},
+{o:"3.4",d:3,t:"IPv4 and IPv6 network services",obj:"Given a scenario, implement IPv4 and IPv6 network services",
+p:["DHCP hands out addresses through four messages: Discover, Offer, Request and Acknowledge (DORA). A scope defines the pool for a subnet; exclusions remove addresses (for printers with static IPs), reservations tie an address to a MAC, and options deliver the default gateway (option 3), DNS servers (option 6) and more. Leases expire, and clients renew at 50% (T1). Because Discover is a broadcast, a DHCP relay (IP helper) on the router forwards requests from other subnets to the server.",
+"In IPv6, hosts can configure themselves with SLAAC, using the prefix in router advertisements, or use DHCPv6 for stateful assignment. DNS turns names into addresses. Record types: A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail server), PTR (reverse lookup), NS (name servers), SOA (zone authority), SRV (service location) and TXT (for example SPF, DKIM and DMARC). Forward zones map names to IPs; reverse zones map IPs to names. The local hosts file is checked before DNS and can override it.",
+"DNS security and privacy: DNSSEC signs records so resolvers can verify them, while DNS over HTTPS (port 443) and DNS over TLS (port 853) encrypt queries. Time matters too: NTP synchronizes clocks from reference clocks at stratum 0, PTP gives sub-microsecond accuracy for finance and industrial systems, and NTS adds authentication to NTP. Accurate time keeps logs, certificates and Kerberos working."],
+k:["DHCP DORA; scope, exclusions, reservations, options, lease","DHCP relay / IP helper for other subnets","IPv6: SLAAC or DHCPv6","DNS: A, AAAA, CNAME, MX, PTR, NS, SOA, SRV, TXT","DNSSEC = integrity; DoH/DoT = privacy","NTP strata; PTP precision; NTS security"],
+cs:{t:"Half the building on APIPA",s:"After a network redesign split one big VLAN into five, users on the new VLANs got 169.254 addresses while the original VLAN worked.",i:"The DHCP server lived on the original VLAN. The new VLAN interfaces on the core switch had no IP helper configured, so DHCP broadcasts never left their VLANs.",r:"The admin added the DHCP server's address as an IP helper on each new SVI and created matching scopes with correct gateway options. Clients renewed and got proper addresses.",l:"When you add subnets, DHCP needs both a scope for each subnet and a relay to reach the server."},
+ph:[]},
+{o:"3.5",d:3,t:"Access and management methods",obj:"Compare and contrast network access and management methods",
+p:["Remote access for users usually means a VPN. Site-to-site VPNs join whole networks, often with IPsec in tunnel mode. Client-to-site (remote access) VPNs connect individual devices through a client or browser. Split tunnel sends only corporate traffic through the VPN; full tunnel sends everything, which allows inspection but uses more bandwidth. Clientless VPNs work through a web portal.",
+"Administrators manage devices in-band, over the production network with SSH, HTTPS and APIs, or out-of-band, over a separate path such as console servers, a dedicated management network or a cellular modem. Out-of-band access keeps working when the production network is down, which is exactly when you need it. A jump box (jump host) is a hardened server admins must log in to first, which limits and logs access to management interfaces.",
+"Choose management methods for security: SSH over Telnet, HTTPS over HTTP, SNMPv3 over v1/v2c. Console cables give direct access for initial setup and recovery. APIs let scripts and automation tools configure many devices consistently. Restrict management access to a dedicated management VLAN and authenticate administrators through AAA (RADIUS or TACACS+)."],
+k:["Site-to-site vs client-to-site VPN; split vs full tunnel","In-band vs out-of-band management","Jump box limits and logs admin access","SSH, HTTPS and SNMPv3 instead of plaintext protocols","Console for setup and recovery; API for automation","Separate management VLAN plus AAA"],
+cs:{t:"Locked out by its own ACL",s:"A remote admin applied an ACL change to a branch firewall over SSH and instantly lost the connection, leaving the branch offline 200 miles away.",i:"The new rule blocked the admin's own management traffic. There was no out-of-band path, so someone had to drive out.",r:"The company installed console servers with LTE modems at every branch. On the next mistake, the admin connected through the cellular console line and rolled the change back in five minutes.",l:"Out-of-band management is insurance for the day the in-band path breaks, especially at sites with no on-site IT."},
+ph:[]}
+];
+const L4=[
+{o:"4.1",d:4,t:"Security concepts",obj:"Explain the importance of basic network security concepts",
+p:["Security protects three things, known as the CIA triad. Confidentiality keeps data secret (encryption, access control), integrity keeps it unaltered (hashing, digital signatures), and availability keeps it reachable (redundancy, DDoS protection). Protect data both in transit, with TLS, IPsec and SSH, and at rest, with disk or database encryption. Public key infrastructure (PKI) issues certificates through certificate authorities (CAs); self-signed certificates encrypt traffic but aren't trusted by browsers by default. Key management covers generating, storing, rotating and revoking keys.",
+"Identity and access management answers who you are and what you may do. AAA means authentication, authorization and accounting. Multifactor authentication (MFA) combines something you know, have or are. Single sign-on lets users authenticate once, often through SAML with an identity provider. RADIUS (UDP 1812/1813) and TACACS+ (TCP 49) centralize AAA for network devices; LDAP queries directories. Least privilege gives users only what their job needs, role-based access groups permissions by role, and geofencing or time-based rules add context.",
+"Know the risk vocabulary. A vulnerability is a weakness, a threat is something that could exploit it, an exploit is the method or code that does so, and risk weighs likelihood against impact. Physical controls such as cameras, locks and access control vestibules support logical ones. Deception technology like honeypots lures attackers so they can be studied. Compliance rules such as PCI DSS (payment cards) and GDPR (EU personal data, including data locality) set required controls, and segmentation isolates IoT, OT/ICS, guest and BYOD devices."],
+k:["CIA: confidentiality, integrity, availability","Data in transit (TLS, IPsec) vs at rest (disk encryption)","AAA; MFA; SSO with SAML","RADIUS UDP 1812/1813 vs TACACS+ TCP 49","Vulnerability → threat → exploit → risk","PCI DSS, GDPR, data locality; segment IoT/OT/BYOD/guest"],
+cs:{t:"The HVAC vendor's way in",s:"A retailer suffered a card-data breach. Attackers had first logged in with credentials stolen from its heating and cooling contractor.",i:"The contractor's remote-access account could reach the same flat network as the point-of-sale systems. There was no MFA and no segmentation between vendor access and cardholder data.",r:"The retailer moved POS systems into an isolated, PCI-scoped segment, gave vendors MFA-protected access to only the systems they maintain, and logged all third-party sessions.",l:"Least privilege and segmentation limit how far one stolen password can go. Treat every connection, especially third-party ones, as untrusted."},
+ph:[]},
+{o:"4.2",d:4,t:"Types of attacks",obj:"Summarize various types of attacks and their impact to the network",
+p:["Availability attacks flood a target. A denial of service (DoS) comes from one source; a distributed DoS (DDoS) uses a botnet of many compromised devices, often amplified by abusing protocols like DNS or NTP. Layer 2 attacks target switching: MAC flooding overflows the CAM table so the switch floods traffic everywhere; VLAN hopping uses switch spoofing or double tagging to reach other VLANs; ARP spoofing or poisoning sends forged ARP replies to redirect traffic (an on-path, formerly man-in-the-middle, attack).",
+"Service-level attacks include DNS spoofing and cache poisoning, which send users to attacker-controlled IPs, and rogue DHCP servers handing out a malicious gateway or DNS server. Wireless attacks include rogue access points plugged into the network, evil twins that copy a legitimate SSID to steal logins, and deauthentication floods that knock clients off so they reconnect to the attacker.",
+"People are attacked too. Phishing uses email, vishing uses voice calls and smishing uses texts. Physical tricks include tailgating and piggybacking through secured doors, shoulder surfing and dumpster diving. Malware such as ransomware, worms, trojans and spyware can enter through any of these, and ransomware in particular can halt an entire organization."],
+k:["DoS one source; DDoS botnet; amplification","MAC flooding, VLAN hopping, ARP poisoning (on-path)","DNS spoofing/poisoning; rogue DHCP","Rogue AP vs evil twin; deauthentication attack","Phishing, vishing, smishing; tailgating, shoulder surfing","Ransomware encrypts data and demands payment"],
+cs:{t:"Free coffee-shop Wi-Fi",s:"Several employees' email accounts were compromised in the same week. All had worked from the same café.",i:"A security review found an evil twin: an attacker's laptop broadcasting the café's SSID with a stronger signal and a fake login page that captured credentials. Deauth frames pushed users off the real AP.",r:"The company enforced MFA on email, required the always-on VPN on laptops, and trained staff to avoid entering credentials on captive portals.",l:"On public Wi-Fi, assume the network is hostile. MFA and a VPN protect users even when they connect to the wrong access point."},
+ph:[]},
+{o:"4.3",d:4,t:"Security features and defenses",obj:"Given a scenario, apply network security features, defense techniques, and solutions",
+p:["Harden devices first: change default passwords, disable unused ports and services, keep firmware patched, use SSH, HTTPS and SNMPv3 for management, and back up configs. On switches, port security limits the MAC addresses per port; DHCP snooping trusts only uplinks toward real DHCP servers; dynamic ARP inspection checks ARP against the snooping table; BPDU guard err-disables access ports that receive spanning-tree frames. Against VLAN hopping, disable auto-trunking (DTP) and move the native VLAN off VLAN 1.",
+"Control access to the network itself. 802.1X port-based authentication makes devices prove who they are through a RADIUS server before a port opens. Network access control (NAC) adds posture assessment, checking patch level and antivirus, and can quarantine failing devices. MAC filtering is weak on its own because MACs are easy to spoof. On firewalls, ACL rules are read top-down and end with an implicit deny, so order matters. URL and content filtering block risky categories of websites.",
+"Design for containment. A screened subnet (DMZ) holds public-facing servers between the internet and the internal LAN. Segment IoT, guest, OT/ICS and BYOD devices into their own VLANs with tight rules between them. Zero trust extends this idea to every request. Use IPsec in tunnel mode for site-to-site VPNs. Honeypots and honeynets can reveal attackers who get past the perimeter."],
+k:["Harden: defaults, unused ports, patches, secure management","Port security, DHCP snooping, DAI, BPDU guard","Stop VLAN hopping: disable DTP, change native VLAN","802.1X + RADIUS; NAC posture checks","ACLs top-down, implicit deny at the end","Screened subnet (DMZ); segment IoT/guest/OT/BYOD"],
+cs:{t:"The printer that became a DHCP server",s:"Users on one floor suddenly couldn't reach anything outside their subnet. Their PCs had gateway 192.168.1.1, which wasn't the company's gateway at all.",i:"A visitor had plugged a home wireless router into a conference-room jack. Its built-in DHCP server answered faster than the real server, handing out its own gateway.",r:"The team removed the router and enabled DHCP snooping, trusting only the uplink ports toward the real DHCP server. A test with the same router showed its offers being dropped. They also added 802.1X to conference-room jacks.",l:"Switch security features stop common, accidental and malicious problems at the edge, before they reach users."},
+ph:[]}
+];
+
+const L5=[
+{o:"5.1",d:5,t:"Troubleshooting methodology",obj:"Explain the troubleshooting methodology",
+p:["CompTIA's method has seven steps, and the exam expects them in order. 1. Identify the problem: gather information, question users, identify symptoms, determine whether anything changed, duplicate the problem if you can, and approach multiple problems one at a time. 2. Establish a theory of probable cause: question the obvious, and use top-to-bottom or bottom-to-top OSI, or divide and conquer.",
+"3. Test the theory to determine the cause. If it's confirmed, move on; if not, establish a new theory or escalate. 4. Establish a plan of action to resolve the problem, and identify potential effects. 5. Implement the solution or escalate as necessary. 6. Verify full system functionality and, if applicable, implement preventive measures. 7. Document findings, actions, outcomes and lessons learned.",
+"Exam questions often describe a situation and ask what to do next. Find where the scenario is in the sequence. If the cause has just been confirmed, the next step is a plan of action, not implementation. If the fix is in, verify before you document. Change management still applies: a plan of action may need approval before you implement it."],
+k:["1 Identify the problem","2 Establish a theory of probable cause","3 Test the theory","4 Establish a plan of action","5 Implement or escalate","6 Verify full functionality and prevent recurrence","7 Document findings, actions, outcomes, lessons"],
+cs:{t:"The reboot that hid the problem",s:"A junior tech rebooted a branch router whenever users complained it was slow. It always helped for a day.",i:"A senior tech followed the method. Identify: slowness every afternoon, starting after a firmware update. Theory: a memory leak. Test: memory use graphs climbed steadily until the reboot, confirming it.",r:"Plan: apply the vendor's patched firmware in a maintenance window, with rollback ready. Implement, then verify that memory stayed flat for a week, and document the bug and the fix.",l:"Rebooting treated the symptom. Following the method found and fixed the cause, and the documentation helps the next person."},
+ph:[]},
+{o:"5.2",d:5,t:"Cabling and physical interfaces",obj:"Given a scenario, troubleshoot common cabling and physical interface issues",
+p:["Many problems are physical. Copper runs longer than 100 m suffer attenuation; crosstalk (NEXT/FEXT) and EMI corrupt signals; wrong pinouts, split pairs or opens and shorts break links; and TX/RX reversed links won't come up where auto-MDIX is off. Fiber issues include the wrong fiber type (single-mode vs multimode), mismatched or failing transceivers, dirty connectors, tight bends and breaks. Check signal strength or light levels against the transceiver's expected range.",
+"Interface counters tell you a lot. CRC errors and runts point to cabling or interference (runts can also come from collisions). Giants point to an MTU mismatch. Late collisions point to a duplex mismatch. Rising output drops mean congestion and full buffers. Port status matters too: up/up means working, down/down usually means no physical link, administratively down means someone shut the port, and err-disabled means a security feature (port security, BPDU guard) shut it until the cause is fixed and the port is reset.",
+"PoE problems include exceeding the switch's power budget or a device needing more power than the port's standard provides (802.3af 15.4 W, at 30 W, bt 60–90 W). Use a cable tester to check wiremap and continuity, a toner and probe to find a cable, an OTDR or TDR to locate a break, a visual fault locator to see light leaking from a fiber, and show interface to read counters."],
+k:["Copper: 100 m, attenuation, crosstalk, EMI, pinouts, TX/RX","Fiber: type mismatch, transceivers, dirty or bent fiber","CRC/runts = physical; giants = MTU; late collisions = duplex","Status: down/down, admin down, err-disabled","PoE budget and device class","Tools: cable tester, toner, OTDR/TDR, VFL"],
+cs:{t:"The slow floor with CRC errors",s:"One floor of an office had slow file transfers and dropped video calls, while other floors were fine.",i:"show interface on the floor's switch uplinks showed thousands of CRC errors. A cable certifier showed the horizontal runs failed NEXT tests. Electricians had zip-tied the data cables tightly to new fluorescent light ballasts.",r:"The cables were rerouted away from the lighting, two damaged runs were replaced, and the errors dropped to zero.",l:"CRC errors point to Layer 1. Check routing, interference and terminations before blaming switches or software."},
+ph:["tester","toner","otdr","otdrtrace","rj45"]},
+{o:"5.3",d:5,t:"Network service issues",obj:"Given a scenario, troubleshoot common issues with network services",
+p:["Addressing problems are the most common service faults. A 169.254 (APIPA) address means DHCP failed: check the server, the scope, the relay and the VLAN. DHCP scope exhaustion leaves new devices without leases. Duplicate IP addresses cause intermittent connectivity; find the conflicting MAC with arp -a and the switch's MAC table. A wrong subnet mask or default gateway lets a host reach some devices but not others; a host that reaches its own subnet but nothing beyond usually has a bad gateway.",
+"Name resolution problems show up as “I can ping the IP but not the name”. Check the DNS server settings, the records, the hosts file and caches. Wrong VLAN assignment puts a device in the wrong subnet and scope. Time problems such as a missing NTP source break certificates, logins and log correlation. Switching issues include STP choosing the wrong root bridge, which forces traffic down slow paths, and loops causing broadcast storms.",
+"Routing issues include missing or incorrect routes, a bad default route, routing loops (packets bounce until their TTL expires) and asymmetric routing that confuses stateful firewalls. Access control lists may block traffic you intended to allow: remember that rules are read top-down and end in an implicit deny. Blocked ports, incorrect firewall rules and expired certificates complete the list."],
+k:["169.254 = DHCP failed; scope exhaustion","Duplicate IP: arp -a plus switch MAC table","Local works, remote fails = default gateway","Ping by IP works, by name fails = DNS","Wrong VLAN → wrong subnet; STP root problems","Routing loops, bad routes, ACL implicit deny"],
+cs:{t:"It works for me, but not for him",s:"Two users at neighboring desks used the same apps. One could reach the payroll server; the other got timeouts.",i:"Both had valid IPs in the same subnet. tracert from the failing PC died at the core switch. The core's ACL on the server VLAN allowed the user subnet only as 10.10.20.0/25, and the failing PC was .200, in the upper half.",r:"The ACL entry was corrected to /24, which matched the user VLAN. The change was documented, and a test from both PCs succeeded.",l:"When two similar hosts behave differently, compare everything: addresses, masks, VLANs and every rule along the path."},
+ph:[]},
+{o:"5.4",d:5,t:"Performance issues",obj:"Given a scenario, troubleshoot common performance issues",
+p:["Performance problems come down to a few metrics. Bandwidth is the link's capacity; throughput is what you actually get. Latency is delay; jitter is variation in that delay; packet loss is traffic that never arrives. Congestion happens when demand exceeds capacity, leading to full buffers and drops. Bottlenecks appear where a fast network meets a slow link. Real-time voice and video are very sensitive to jitter and loss, so they need QoS.",
+"Wireless performance has its own issues. Interference comes from other networks, microwaves and Bluetooth on 2.4 GHz. Channel overlap and co-channel interference make APs take turns. Low signal strength (RSSI) and a low signal-to-noise ratio lower data rates. Poor AP placement, wrong antenna types, roaming gaps and clients sticking to distant APs all hurt. Client disassociation in bursts can indicate interference or a deauthentication attack.",
+"Fixes follow the cause: QoS to prioritize critical traffic, more bandwidth or link aggregation for congestion, a better channel plan and AP placement for Wi-Fi, and replacing faulty hardware for errors. Always measure against a baseline, and verify the improvement afterwards."],
+k:["Bandwidth vs throughput","Latency, jitter, packet loss; VoIP hates jitter","Congestion → drops; fix with QoS or capacity","Wi-Fi: interference, channel overlap, RSSI, SNR","Roaming gaps, sticky clients, disassociation","Compare with a baseline before and after"],
+cs:{t:"Robotic voices at 2 p.m.",s:"A call center's VoIP calls became choppy every afternoon. Bandwidth graphs showed the WAN link at 70% to 100% from 1 to 4 p.m.",i:"NetFlow showed cloud backup and software updates competing with voice. Jitter on calls rose above 50 ms whenever the link was busy.",r:"The team applied QoS: voice was marked EF and put in a priority queue, and backups were rate-limited and moved to 7 p.m. Jitter fell below 10 ms and the complaints stopped.",l:"Bandwidth alone doesn't make calls sound good. QoS protects delay-sensitive traffic when links are busy."},
+ph:["ap"]},
+{o:"5.5",d:5,t:"Tools and protocols for troubleshooting",obj:"Given a scenario, use the appropriate tool or protocol to solve networking issues",
+p:["Software tools: ping tests reachability with ICMP; traceroute/tracert shows each hop by raising the TTL; nslookup and dig query DNS; ipconfig (Windows) and ip addr (Linux) show interface settings; arp shows the IP-to-MAC cache; netstat or ss lists listening ports and connections; tcpdump and protocol analyzers such as Wireshark capture and decode packets; nmap discovers hosts and open ports (only on networks you're authorized to scan). Speed testers measure real throughput, and Wi-Fi analyzers show nearby SSIDs, channels and signal strength.",
+"Network device commands, shown here in Cisco style, are on the exam too. show interface reveals errors, speed and duplex. show mac-address-table finds the port where a MAC was learned. show route displays the routing table. show vlan lists VLANs and port memberships. show arp maps IPs to MACs. show power checks PoE budget and use, and show config displays the running configuration.",
+"Hardware tools: a cable tester checks continuity and wiremap; a toner and probe traces an unlabeled cable; a network tap copies all traffic on a link passively for monitoring; a visual fault locator shines red light down a fiber to reveal breaks and bad connectors. Also worth knowing: an OTDR (or TDR for copper) measures the distance to a fault, an optical light meter checks received power, and a loopback plug tests a port."],
+k:["ping, traceroute, nslookup/dig, ipconfig/ip, arp, netstat","tcpdump/Wireshark capture; nmap discovery","show interface / mac-address-table / route / vlan / arp / power","Cable tester, toner and probe, tap, visual fault locator","OTDR/TDR find distance to a fault","Wi-Fi analyzer and speed tester"],
+cs:{t:"Finding a mystery device",s:"Security flagged an unknown device at 10.1.4.77 sending odd traffic. No one knew where it was plugged in.",i:"From the core switch, show arp mapped 10.1.4.77 to a MAC address. show mac-address-table on the core pointed to the uplink toward IDF-3; on the IDF-3 switch the same command pointed to port Gi1/0/22. The patch panel label was missing, so a tech used a toner on the port and a probe at the desks.",r:"The probe found a personal Raspberry Pi under a desk. It was removed, and the port was placed in a quarantine VLAN with 802.1X enabled.",l:"Chaining the right tools (ARP table, MAC table, toner and probe) takes you from an IP address to a physical jack quickly."},
+ph:["toner","tester","otdr"]}
+];
+const LESSONS=[...L1,...L2,...L3,...L4,...L5];
+// Go-deeper notes: id -> [objective, why option 2 is wrong, why option 3 is wrong, why option 4 is wrong]
+const DEEP={
+q1:["1.1","Layer 2 uses MAC addresses to deliver frames within one segment, not between networks.","Layer 4 tracks conversations with port numbers; it doesn't choose paths.","Layer 5 sets up and tears down sessions between applications."],
+q2:["1.1","IP addresses are Layer 3; routers use them, Layer 2 switches don't.","Port numbers are Layer 4 and identify applications, not hosts on a LAN.","Switches learn source MACs, and forwarding uses destination MACs, never IPs."],
+q3:["1.1","Frames are the Layer 2 PDU.","Packets are the Layer 3 PDU.","Bits are what Layer 1 puts on the medium."],
+q4:["1.7","32 is the total number of addresses; the network and broadcast addresses aren't usable.","62 is the usable count for a /26 (6 host bits).","14 is the usable count for a /28 (4 host bits)."],
+q5:["1.7","255.255.255.224 is /27 (block size 32).","255.255.255.128 is /25 (block size 128).","255.255.255.240 is /28 (block size 16)."],
+q6:["1.7","172.32.x.x is just outside 172.16.0.0/12, which ends at 172.31.255.255, so it's public.","169.254.0.0/16 is APIPA link-local, self-assigned when DHCP fails.","100.64.0.0/10 is carrier-grade NAT space, not RFC 1918."],
+q7:["1.8","fc00::/7 is unique local, the IPv6 equivalent of private addressing.","2000::/3 is global unicast, routable on the internet.","ff00::/8 is multicast."],
+q8:["1.3","With SaaS you just use the application; the provider manages everything else.","With PaaS the provider manages the OS and runtime; you only deploy code.","On-premises means you own and run the hardware yourself."],
+q9:["1.5","Multimode's wider core causes modal dispersion, which limits it to shorter runs.","Cat 6a copper is limited to 100 m.","RG-6 coax carries cable TV and internet, not long-haul LAN links."],
+q10:["1.6","Three-tier sends server-to-server traffic up and down the hierarchy, so hop counts vary.","A star centers on one switch, a single point of failure that doesn't scale.","A bus is an obsolete shared-medium topology."],
+q11:["1.8","VXLAN encapsulates frames but doesn't encrypt them; use IPsec or MACsec for that.","DHCP assigns addresses; VXLAN only builds Layer 2 overlays.","VXLAN extends Layer 2 segments; it doesn't replace loop prevention."],
+q12:["1.8","NFV runs network functions such as firewalls as software, but isn't a combined service model.","IPAM manages IP address assignments.","QoS prioritizes traffic; it isn't a security framework."],
+q13:["2.3","802.11ac is Wi-Fi 5.","802.11n is Wi-Fi 4.","802.11be is Wi-Fi 7."],
+q14:["1.4","TCP uses a handshake, sequence numbers and acknowledgments for reliable delivery.","SCTP is connection-oriented and reliable, and is used in telecom signaling.","QUIC runs over UDP but adds its own reliability and encryption."],
+q15:["1.4","Every host on the subnet describes broadcast.","Hosts that joined a group describes multicast.","One specific host describes unicast."],
+q16:["2.1","RIP is distance-vector and counts hops.","BGP is a path-vector exterior gateway protocol.","EIGRP is an advanced distance-vector (hybrid) protocol, not pure link-state."],
+q17:["2.1","Being dynamic doesn't win; OSPF's AD of 110 is higher than static's 1.","Routes from different sources with the same prefix aren't load-balanced; only the lowest AD is installed.","Arrival order doesn't matter; administrative distance decides."],
+q18:["2.1","OSPF is an interior gateway protocol used inside one organization.","RIP is an interior distance-vector protocol limited to 15 hops.","VRRP provides gateway redundancy; it doesn't exchange routes."],
+q19:["2.1","Static NAT maps one private address to one public address.","Destination NAT rewrites inbound destinations, as in port forwarding to an internal server.","Port mirroring copies traffic for monitoring; it doesn't translate addresses."],
+q20:["2.1","Loop prevention between switches is Spanning Tree's job.","FHRPs don't touch DNS.","BGP multihoming balances across ISPs; FHRPs protect the first-hop gateway."],
+q21:["2.2","802.1X is port-based network access control (authentication).","802.3af is the original PoE standard.","802.11i is the Wi-Fi security amendment behind WPA2."],
+q22:["2.2","Double tagging is a VLAN-hopping attack technique, not how native frames are sent.","802.1Q trunks don't encrypt traffic.","Native VLAN frames are forwarded, just without a tag."],
+q23:["2.2","Duplicate IPs are an addressing problem handled by DHCP design and conflict detection.","Routing between autonomous systems is BGP's domain, and BGP prevents its own loops.","Wireless interference is an RF issue handled with channel planning."],
+q24:["2.2","STP blocks redundant links rather than combining them.","CDP is Cisco's neighbor discovery protocol.","ARP maps IP addresses to MAC addresses."],
+q25:["2.2","Port security limits MAC addresses on a port.","QoS tagging marks traffic priority, not frame size.","Fragmentation splits large packets; jumbo frames avoid the need for it."],
+q26:["2.2","802.3af (PoE) supplies 15.4 W per port.","802.3bt (PoE++) supplies 60 W or up to 90–100 W.","802.3ab is 1000BASE-T Gigabit Ethernet over copper, not power."],
+q27:["2.3","Channels 1, 5 and 9 overlap, because 2.4 GHz channels are only 5 MHz apart.","Channel 12 isn't used in North America, and 2 and 7 overlap their neighbors.","36, 40 and 44 are 5 GHz channels."],
+q28:["2.3","TKIP is the deprecated WPA (version 1) encryption method.","WEP is broken legacy encryption.","LEAP is an old Cisco EAP method with known weaknesses."],
+q29:["2.1","Port mirroring copies traffic to a monitoring port.","Split horizon is a distance-vector loop-prevention rule.","Trunk pruning limits which VLANs travel over a trunk."],
+q30:["2.4","Power separation is about circuits and PDUs, not aisle layout.","Aisle layout is about airflow, not cable length.","Hot and cold aisles are a cooling design, not a fire-code rule."],
+q31:["3.2","SNMPv1 sends community strings in plaintext.","SNMPv2c also uses plaintext community strings.","SNMPv2 as deployed (v2c) has no real security."],
+q32:["3.2","7 (Debug) is the least severe level.","1 (Alert) is serious but one level below Emergency.","3 (Error) is mid-range."],
+q33:["3.3","Restore time is the RTO.","Average time between failures is MTBF.","Downtime cost feeds business impact analysis; it isn't the RPO."],
+q34:["3.3","A cold site has only space, power and cooling.","A warm site has hardware but needs data restored first.","A colocation cage is just rented rack space, not a ready recovery site."],
+q35:["3.2","Syslog collects device log messages, not conversation records.","SNMP traps are event alerts from devices.","Port mirroring copies full packets; it doesn't produce flow summaries."],
+q36:["3.4","Reservations need DHCP requests to reach the server first.","Lease time doesn't help when broadcasts can't cross the router.","A scope on VLAN 20 is useless if requests never reach the server."],
+q37:["3.4","An A record maps a name to an IPv4 address.","A PTR record maps an IP back to a name.","A CNAME is an alias pointing to another name."],
+q38:["3.4","MX names the mail servers for a domain.","NS names a zone's authoritative name servers.","SOA holds a zone's primary server and timing settings."],
+q39:["3.4","The first server a client queries could be at any stratum.","Stratum numbers describe time sources, not clients.","A failed server is unsynchronized (stratum 16), not stratum 0."],
+q40:["3.5","In-band management uses the production network, so it fails with it.","A jump box on the LAN still depends on the production network.","Port mirroring is for monitoring traffic, not management access."],
+q41:["3.1","Licensing doesn't depend on baselines.","Convergence depends on routing protocol design.","Baselines are part of documentation, not a replacement for it."],
+q42:["3.3","Average time between failures is MTBF.","Data loss tolerance is the RPO.","Time to detect is sometimes called MTTD."],
+q43:["3.4","An exclusion removes addresses from the pool so DHCP never hands them out.","APIPA is a random self-assigned address when DHCP fails.","Static NAT translates addresses at a router; it doesn't assign them."],
+q44:["3.3","Active-passive keeps one unit idle until failover.","Cold standby needs manual setup before use.","N+1 describes spare capacity, such as extra power supplies."],
+q45:["1.8","Defense in depth layers controls, but can still trust insiders.","Implicit trust is the opposite: trusting by location.","Perimeter security trusts everything inside the firewall."],
+q46:["4.3","The supplicant is the client that presents credentials.","The authenticator (switch or AP) relays credentials but doesn't verify them.","DHCP assigns addresses only after access is granted."],
+q47:["4.1","RADIUS uses UDP 1812/1813 and encrypts only the password.","Kerberos is ticket-based authentication using port 88.","LDAP is a directory protocol on 389 (636 for LDAPS)."],
+q48:["4.2","A rogue DHCP server hands out bad network settings.","War driving searches for networks while moving around.","Bluejacking sends unsolicited messages over Bluetooth."],
+q49:["4.3","Port mirroring copies traffic for analysis.","BPDU guard protects Spanning Tree, not DHCP.","Jumbo frames change MTU size."],
+q50:["4.3","Spanning Tree prevents loops, not spoofing.","LACP bundles links.","NAT translates addresses and doesn't inspect ARP."],
+q51:["4.3","ARP timeouts don't affect the switch's CAM table.","Disabling STP risks loops and does nothing for MAC flooding.","Jumbo frames change frame size, not MAC learning."],
+q52:["4.3","A honeynet is a set of decoy systems.","The native VLAN is the untagged VLAN on a trunk.","An intranet is the internal network the DMZ protects."],
+q53:["4.3","PoE delivers power and has nothing to do with VLAN tags.","MTU size doesn't prevent tag abuse.","DHCP relay forwards DHCP; it doesn't stop VLAN hopping."],
+q54:["4.3","Transport mode protects only the payload and keeps the original header.","Aggressive mode is a faster IKE phase 1 exchange, not a data-protection mode.","Main mode is the standard IKE phase 1 negotiation, not packet encryption."],
+q55:["4.2","An on-path attack intercepts traffic; deauth just disconnects clients.","DNS poisoning corrupts name resolution.","A smurf attack is an ICMP broadcast amplification DoS."],
+q56:["4.1","Separation of duties splits critical tasks between people.","Implicit deny blocks traffic or access that isn't explicitly allowed.","SSO lets one login reach many apps."],
+q57:["4.1","Confidentiality is protected by encryption.","Availability is protected by redundancy.","Non-repudiation needs digital signatures, not just hashes, and isn't part of CIA."],
+q58:["5.1","Establishing a theory is step 2.","Testing the theory is step 3.","Documenting findings is the last step (7)."],
+q59:["5.1","Documentation comes last.","Verification follows implementation.","Questioning the user is part of step 1, which is already done."],
+q60:["5.1","Verifying functionality is step 6.","Implementing the solution is step 5.","Establishing a theory is step 2."],
+q61:["5.3","A DNS failure leaves a valid IP; only name resolution fails.","A wrong gateway doesn't cause a 169.254 address.","A duplicate IP triggers a conflict warning, not APIPA."],
+q62:["5.3","The gateway works, because 8.8.8.8 is reachable.","The cable works, because traffic flows.","The VLAN is right, because the host has working connectivity."],
+q63:["5.3","A bad cable would break local traffic too.","DNS affects names, not reachability by IP.","A duplex mismatch slows traffic but doesn't block remote subnets."],
+q64:["5.5","A toner traces copper cable locations.","A multimeter measures electrical properties, not light.","A loopback plug tests a port, not a cable run."],
+q65:["5.5","A spectrum analyzer views RF signals.","A crimper attaches connectors.","A light meter measures optical power."],
+q66:["5.2","DNS failures don't cause collisions.","A wrong mask is a Layer 3 problem.","Lease expiry isn't an interface error."],
+q67:["5.2","A wrong VLAN puts you in the wrong subnet but doesn't corrupt frames.","DNS is unrelated to frame integrity.","A full ARP table doesn't cause CRC errors."],
+q68:["5.5","nslookup queries DNS.","arp -a shows the ARP cache.","ipconfig /all shows local settings."],
+q69:["5.5","dig queries DNS.","ping tests reachability.","route print shows the routing table."],
+q70:["5.4","Throughput is fine; the issue is timing variation.","MTU affects fragmentation, not call quality.","Lease time is a DHCP setting."],
+q71:["5.3","A DNS outage breaks name lookups but doesn't flood the network.","An expired certificate breaks secure management, not all traffic.","One bad NIC wouldn't light every port at once."],
+q72:["5.4","Wrong DNS would break name resolution everywhere, not just far from the AP.","A duplex mismatch would affect every client on that AP.","Scope exhaustion stops new clients from getting addresses; it doesn't slow existing ones."],
+q73:["5.3","Cable length affects signal quality, not which subnet you join.","DNS doesn't assign addresses.","Passwords don't affect DHCP or VLANs."],
+q74:["5.5","tracert shows the path to a host, not who owns an IP.","nslookup resolves names; the conflict is at the IP/MAC level.","A toner needs to know which cable to trace first; find the switch port with the MAC table."],
+q75:["1.7","192.168.10.63 is the broadcast of the previous block (.0–.63).","192.168.10.128 starts the next block.","192.168.10.255 would be the broadcast of a /24, not this /26."],
+q76:["1.4","DNS maps names to IP addresses.","NDP does this job for IPv6, not IPv4.","DHCP assigns addresses; it doesn't resolve them to MACs."],
+q77:["1.8","DHCPv6 assigns addresses statefully.","IGMP manages IPv4 multicast group membership.","SLAAC is address autoconfiguration, which uses NDP messages but isn't the ARP replacement."],
+q78:["1.7","192–223 is Class C unicast.","240–255 is Class E, reserved or experimental.","128–191 is Class B unicast."],
+q79:["1.3","A site-to-site VPN rides the public internet, which is what they want to avoid.","An internet gateway exposes resources publicly.","VPC peering links cloud networks to each other, not to the office."],
+q80:["1.3","An internet gateway allows inbound connections to public IPs.","A transit gateway connects many VPCs and networks, but isn't outbound-only NAT.","A security group filters traffic; it doesn't provide an internet path."],
+q81:["1.2","A switch forwards frames only to the destination port using MAC addresses (L2).","A router forwards between networks using IPs (L3).","A bridge filters by MAC between segments (L2)."],
+q82:["1.4","FIN gracefully closes a connection.","RST aborts a connection.","PSH tells the receiver to pass data to the application immediately."],
+q83:["2.3","5 GHz has more channels and less interference but shorter range.","6 GHz has the most clean spectrum but the shortest range of the three.","60 GHz (802.11ad/ay) reaches only a few meters and doesn't go through walls."],
+q84:["1.5","Standard SFP is typically 1 Gbps.","RJ45 is a copper connector, not a pluggable module.","BNC is a coaxial connector."],
+q85:["1.8","fe80::1 is a link-local address.",":: is the unspecified address (all zeros).","127::1 isn't a special IPv6 address; 127.0.0.1 is IPv4 loopback."],
+q86:["2.1","/8 matches, but /24 is more specific.","/16 matches, but /24 is more specific.","Metric only matters between routes with the same prefix length."],
+q87:["1.2","A proxy makes requests on behalf of clients, and may cache or filter them.","A Layer 2 switch forwards by MAC address and doesn't balance load.","An IDS detects threats; it doesn't distribute requests."],
+q88:["2.3","Band steering nudges clients toward 5 GHz.","MU-MIMO serves several clients at once.","Channel bonding widens channels."],
+q89:["2.3","Band steering moves clients between bands.","Beamforming focuses signal toward clients.","Roaming is clients moving between APs."],
+q90:["1.5","ST uses a round bayonet twist-lock.","SC is square and push-pull but larger, and rare on SFPs.","F-type is a coaxial connector."],
+q91:["2.2","802.1D is the original, slower STP.","802.1Q is VLAN tagging.","802.1X is port-based authentication."],
+q92:["2.2","CDP does the same job but is Cisco-proprietary.","STP prevents loops.","LACP bundles links."],
+q93:["1.5","PVC (riser) jackets give off toxic smoke in a fire and aren't allowed in plenum spaces.","Shielding protects against EMI; it isn't a fire rating.","Direct-burial cable is for underground runs."],
+q94:["2.2","VLANs don't change port speed.","You still need a router or Layer 3 switch to move traffic between VLANs.","VLANs separate traffic; they don't encrypt it."],
+q95:["2.4","A UPS typically runs for minutes, not days; that's the generator's job.","Cooling is HVAC.","Power equipment doesn't block attacks."],
+q96:["3.1","An NDA protects confidential information.","An MOU states intent without strict service terms.","An AUP defines acceptable use rules for users."],
+q97:["3.3","A DRP restores IT systems after a disaster.","An incident response plan handles security incidents.","A change management plan governs changes."],
+q98:["3.4","SOA holds the zone's authority settings, not the list of servers.","MX lists mail servers.","SRV locates specific services."],
+q99:["3.4","DNSSEC doesn't encrypt; DoH and DoT do.","Caching speed isn't its purpose.","Load balancing isn't part of DNSSEC."],
+q100:["3.4","DNSSEC signs records; it doesn't encrypt them.","DoT encrypts DNS over TLS on port 853.","LDAPS is secure directory access."],
+q101:["3.2","The MIB is the database that defines the OIDs.","A community string is SNMPv1/v2c's shared password.","A trap is an unsolicited alert message."],
+q102:["3.1","Asset management tracks hardware and software.","Config backups save settings but don't approve changes.","Incident response handles security events."],
+q103:["3.2","Blocking unknown MACs is port security.","Combining ports is link aggregation (LACP).","PoE isn't related to mirroring."],
+q104:["3.4","NTP is typically accurate to milliseconds.","NTS adds security to NTP, not precision.","SNTP is a simplified, less accurate NTP."],
+q105:["3.1","A SIEM correlates security logs.","A NetFlow collector analyzes traffic flows.","A CMDB tracks configuration items broadly, not IP use specifically."],
+q106:["3.4","DNS caching uses the record's TTL.","Server timeouts are separate settings.","Scope size sets how many clients can get addresses."],
+q107:["4.3","An IDS detects and alerts but doesn't block.","A SIEM correlates logs.","A protocol analyzer captures packets for analysis."],
+q108:["4.2","An on-path attack intercepts traffic rather than flooding it.","DNS poisoning redirects lookups.","VLAN hopping reaches other VLANs."],
+q109:["4.2","ARP spoofing poisons local IP-to-MAC mappings.","An evil twin impersonates a Wi-Fi network.","Phishing tricks users with messages, not by changing DNS caches."],
+q110:["4.1","Bollards stop vehicles.","A badge reader alone can be tailgated.","Cameras record but don't stop entry."],
+q111:["4.3","Implicit allow would defeat the purpose of an ACL.","Logging is optional and must be configured.","NAT is a separate function."],
+q112:["4.3","Site-to-site joins whole networks, usually router to router.","Clientless uses a web portal with no installed client.","Split horizon is a routing rule, not a VPN type."],
+q113:["4.3","MAC filtering checks addresses, not device health.","Port mirroring copies traffic.","Geofencing uses location."],
+q114:["4.1","RADIUS authenticates network access.","LDAP is a directory protocol.","Kerberos issues tickets, not certificates."],
+q115:["4.1","GDPR covers EU personal data.","HIPAA covers US health data.","ISO 9001 is quality management."],
+q116:["4.2","Vishing uses voice calls.","Tailgating is following someone through a door.","Shoulder surfing is watching someone's screen or keypad."],
+q117:["4.3","VLANs don't change Wi-Fi speed.","Segmentation doesn't require public IPs.","IoT devices still use DHCP."],
+q118:["4.1","That describes a restrictive firewall policy.","That describes encrypted backup storage.","That describes a standby server."],
+q119:["5.5","A toner traces copper cables.","A copper certifier tests twisted pair, not light.","A multimeter measures electrical values."],
+q120:["5.4","Shared channels hurt roaming rather than speed it up.","Overlap on the same channel causes contention.","APs don't bond automatically when they share a channel."],
+q121:["5.5","ipconfig /all is the Windows command.","netstat -r shows the routing table.","dig queries DNS."],
+q122:["5.2","Attenuation is signal loss over distance.","Crosstalk is interference between pairs.","A wrong VLAN is a configuration issue, not wiring."],
+q123:["5.2","A failing cable causes CRC errors and runts.","A duplex mismatch causes late collisions.","DNS doesn't affect frame size."],
+q124:["5.3","Its mask is wrong, so it can't work normally.","APIPA happens only when DHCP fails.","It can't reach the internet without its gateway."],
+q125:["5.5","tracert maps the path to one host.","nslookup queries DNS.","arp shows the IP-to-MAC cache."],
+q126:["5.5","A cable tester checks wiring.","A Wi-Fi analyzer surveys RF signals.","A toner traces cables."],
+q127:["5.5","A protocol analyzer decodes packets, not RF survey data.","An OTDR tests fiber.","A loopback plug tests a port."],
+q128:["5.3","Switching loops are Layer 2 and have no TTL to stop them.","Asymmetric routing uses different paths each way, but packets still arrive.","Duplex mismatch is an interface problem."],
+q129:["5.4","Cables aren't the bottleneck.","DNS has nothing to do with WAN capacity.","Lease time doesn't affect bandwidth."],
+q130:["5.2","DNS doesn't power devices.","The mask affects IP traffic, not power.","DHCP doesn't deliver power."],
+q131:["1.8","A change advisory board approves changes but doesn't apply them as code.","Out-of-band management is an access path.","Port mirroring copies traffic."],
+q132:["1.8","Route flapping is routes repeatedly going up and down.","Clock skew is time drift.","Split brain is when cluster nodes both think they're active."],
+q133:["1.8","Branches don't encrypt files.","Branching doesn't change transfer speed.","You still need backups."],
+q134:["1.8","Tunneling carries IPv6 inside IPv4.","NAT64 translates between the two.","Anycast is an addressing method."],
+q135:["1.8","6to4 is a tunneling method between IPv6 islands, not translation.","SLAAC assigns IPv6 addresses.","DHCPv6 assigns IPv6 addresses."],
+q136:["1.8","NAT64 translates for IPv6-only clients reaching IPv4 servers.","Dual-stack hosts still need an IPv6 path across the WAN.","Anycast doesn't cross protocol boundaries."],
+q137:["1.8","SD-WAN is transport-agnostic and uses broadband, LTE or MPLS.","SD-WAN routes at Layer 3 and above.","Sites still need an SD-WAN edge device."],
+q138:["1.8","Out-of-band management is an alternate access path.","Port security limits MACs.","Static routing is manual configuration."],
+q139:["1.6","In a full mesh every site links to every other site.","Point to point joins just two sites.","Spine and leaf is a data center design."],
+q140:["1.6","A star has one central device and no redundancy.","Hub and spoke depends on the hub.","A bus is a single shared cable."],
+q141:["1.6","Spine and leaf is a data center fabric.","Three-tier keeps core and distribution separate.","Point to multipoint is a wireless or WAN link type."],
+q142:["1.5","Fiber has very low latency.","Cable internet has modest latency.","DSL has modest latency."],
+q143:["1.5","Fiber needs separate optics and costs more for short runs.","Cat 3 is old voice-grade cable.","RG-59 is video coax."],
+q144:["1.5","SFP is 1 Gbps (SFP+ 10 Gbps).","GBIC is an older, larger 1 Gbps module.","RJ11 is a phone connector."],
+q145:["1.5","LC holds one fiber (two in a duplex pair).","ST holds one fiber.","BNC is a coaxial connector."],
+q146:["1.5","SIP sets up voice calls.","SNMP monitors devices.","LDAP queries directories."],
+q147:["1.5","RJ45 is the larger 8-position Ethernet connector.","F-type is the coax connector for TV and cable modems.","LC is a fiber connector."],
+q148:["2.2","Subinterfaces live on a router's physical port (router on a stick).","A loopback is a virtual interface that's always up, used for management or routing IDs.","A trunk carries VLANs; it doesn't route them."],
+q149:["2.2","PoE comes from the port's power settings, not the VLAN.","VLANs don't encrypt traffic.","Phones normally get private addresses."],
+q150:["2.2","Mixing auto and hard-coded settings causes duplex mismatches.","Half duplex wastes capacity and causes collisions.","Mismatched speeds won't link at all."],
+q151:["2.3","The network name is the SSID.","A group of APs sharing one name is the ESS.","The key is the PSK or derived keys, not the BSSID."],
+q152:["2.3","A BSS is a single AP and its clients.","An IBSS is ad hoc, with no AP.","A mesh portal connects a mesh network to the wired LAN."],
+q153:["2.3","Infrastructure mode uses an AP.","In mesh, APs link to each other.","Point to multipoint links one site to many through bridges."],
+q154:["2.3","802.1X authenticates with credentials, not a terms page.","WPA3-Enterprise needs per-user accounts.","MAC filtering has no web page and is easy to bypass."],
+q155:["2.3","WPA3-Personal uses one shared password (SAE).","A captive portal isn't per-user RADIUS authentication.","WEP is broken and uses a shared key."],
+q156:["2.3","Autonomous APs are configured individually.","Ad hoc means no AP at all.","Repeaters extend a signal; they aren't controller-managed APs."],
+q157:["2.3","802.11e adds QoS.","802.11r adds fast roaming.","802.11w protects management frames."],
+q158:["2.3","5 GHz arrived with 802.11a and is used by Wi-Fi 5 and 6.","2.4 GHz is the original band.","900 MHz is 802.11ah (HaLow)."],
+q159:["2.4","IDFs serve individual floors and connect back to the MDF.","Wall jacks are endpoints.","The demarc is where the provider's responsibility ends, usually one point per building."],
+q160:["2.4","PoE comes from switches or injectors.","Routing needs a router or Layer 3 switch.","Filtering is a firewall's job."],
+q161:["2.4","A UPS provides battery backup, not distribution.","A KVM switch shares a keyboard, video and mouse.","A patch panel terminates data cabling."],
+q162:["2.4","Wet-pipe sprinklers soak equipment.","Water mist hoses still use water.","Foam damages electronics."],
+q163:["2.4","Fans respond to temperature.","PoE budgets depend on the switch's power supply.","Channel choice depends on RF, not humidity."],
+q164:["3.1","End of sale only stops new purchases; support may continue.","General availability is the product's normal sales period.","Beta is pre-release."],
+q165:["3.1","The running configuration is what's active now and may have drifted.","A startup script isn't the approved standard.","A change ticket records a change, not the standard."],
+q166:["3.4","Lease time doesn't reserve or exclude addresses.","Relay forwards requests.","PTR records are for DNS reverse lookups."],
+q167:["3.4","ARP maps IPs to MACs.","The hosts file maps names to IPs.","NTP syncs time."],
+q168:["3.4","APIPA is the IPv4 self-assigned fallback.","A DHCP relay forwards DHCP; SLAAC needs no server.","NAT64 translates between IPv6 and IPv4."],
+q169:["3.4","The ARP cache maps IPs to MACs, not names to IPs.","The lease file stores DHCP leases.","The routing table chooses paths."],
+q170:["3.4","Forward zones map names to IPs.","A stub zone holds only NS and SOA records.","The root zone is the top of DNS."],
+q171:["3.5","A honeypot is a decoy.","A proxy cache stores web content.","A domain controller handles authentication, not an admin access path."],
+q172:["3.5","A console cable is for one device at a time.","A web GUI is for interactive use.","A serial terminal is manual and one device at a time."],
+q173:["4.1","In transit means moving across a network.","In use means in memory being processed.","Disk encryption protects the data itself, not just metadata."],
+q174:["4.1","A wildcard certificate covers *.domain and can be CA-issued.","Extended validation is a CA-issued certificate with extra identity checks.","Code-signing certificates sign software."],
+q175:["4.1","SSO is one login for many apps, not multiple factors.","Federation shares identity across organizations.","Time-based access limits when you can log in."],
+q176:["4.1","SNMP is for monitoring.","TACACS+ authenticates admins to network devices.","NTP syncs clocks."],
+q177:["4.1","Time-based access limits when, not where.","Port security limits MACs.","Posture assessment checks device health."],
+q178:["4.1","A threat is a potential source of harm.","An exploit is the method that uses the flaw.","Risk is likelihood combined with impact."],
+q179:["4.1","A vulnerability is the weakness itself.","A threat actor is the person or group.","A patch fixes the flaw."],
+q180:["4.1","PCI DSS covers card data.","Least privilege limits access.","Data at rest is a storage state, not a location rule."],
+q181:["4.1","Bandwidth isn't the reason for isolation.","OT devices often use older IPv4 stacks.","Licensing isn't a security reason."],
+q182:["4.1","Admin access breaks least privilege.","Weakening encryption increases risk.","Public IPs expose the phones."],
+q183:["4.3","Port security limits MACs.","DHCP snooping blocks rogue DHCP servers.","Spanning Tree prevents loops."],
+q184:["4.2","A worm self-spreads; it may carry ransomware, but that isn't its defining trait.","Spyware secretly collects data.","Adware shows ads."],
+q185:["4.1","Rotation doesn't speed up encryption.","DHCP is unrelated.","Bandwidth is unaffected."],
+q186:["4.2","VLAN hopping reaches other VLANs.","MAC flooding overflows the CAM table.","Deauthentication knocks Wi-Fi clients off."],
+q187:["5.2","The PC isn't what's disabled; the switch port is.","DNS doesn't affect port state.","The cable isn't the cause of a security violation."],
+q188:["5.2","An unplugged cable shows down/down, not admin down.","A powered-off far end shows down/down.","A duplex mismatch keeps the port up but causes errors."],
+q189:["5.2","Duplex is negotiated by the interface, not set by the optic type.","VLANs don't stop a physical link from coming up.","DNS is far above the physical layer."],
+q190:["5.2","Duplex isn't related to distance.","A VLAN problem wouldn't cause errors and drops on the link.","Scope exhaustion affects addressing, not link errors."],
+q191:["5.3","MTU doesn't affect root election.","Disabling STP invites loops.","Static routes are Layer 3; STP is Layer 2."],
+q192:["5.3","Bandwidth affects path cost, not root election.","Port count doesn't matter.","Boot order doesn't matter."],
+q193:["5.3","DNS isn't needed when SSHing by IP.","A cable failure would break everything, not just SSH.","STP blocking would stop all traffic on that port."],
+q194:["5.4","DNS doesn't affect roaming.","A duplex mismatch causes errors, not drops tied to movement.","Certificates don't cause calls to drop as you move."],
+q195:["5.4","Lease length doesn't disconnect clients.","Wrong DNS breaks names, not associations.","A wired VLAN problem doesn't drop Wi-Fi associations."],
+q196:["5.5","show route shows Layer 3 routes.","show vlan lists VLANs and their ports.","show power shows PoE."],
+q197:["5.5","show vlan lists VLAN membership.","show arp maps IPs to MACs.","show route shows routes."],
+q198:["5.5","show interface shows link stats and errors.","show vlan lists VLANs.","show route shows routes."],
+q199:["5.5","A toner traces copper cables with an audible tone.","A Wi-Fi analyzer surveys RF.","A crimper attaches connectors."],
+q200:["5.5","Port security limits MACs.","A patch panel terminates cabling.","A load balancer distributes requests."],
+q201:["5.5","nslookup tests DNS.","arp shows MAC mappings.","A toner traces cables."],
+q202:["5.4","A bad cable causes CRC errors, not output drops.","DNS doesn't drop interface traffic.","A wrong VLAN causes connectivity problems, not drops."]
+};
+
+const VER="1.4.0";
 const IN_APP=!!window.NPAndroid&&/NetPlusStudyAndroid/.test(navigator.userAgent);
 const LOG=[
+["1.4.0","New Learn tab: in-depth lessons with real-world case studies and photos for all 25 N10-009 objectives. “Go deeper” on every question explains why each wrong option is wrong and links to its lesson."],
 ["1.3.0","Android app with built-in updates. 72 new questions covering every N10-009 objective, 22 new flashcards, fairer answer choices, update notices, progress backup, and phone layout and accessibility fixes."],
 ["1.2.0","Spaced review (1, 3, 7, 14, 30 days), type-to-recall flashcards and “Ask yourself” prompts after each answer."],
 ["1.1.0","Timed practice exam, subnetting drill and 56 more questions."],
@@ -569,13 +1002,54 @@ function drawMetro(){
 const chip=(d,label,on,act)=>`<button class="chip${on?" on":""}" data-act="${act}" data-d="${d}" style="--c:${col(d)}" aria-pressed="${on}"><i></i>${label}</button>`;
 const seg=(act,items,cur,key)=>`<div class="seg" role="group">${items.map(([v,t])=>`<button data-act="${act}" data-${key}="${v}" class="${String(v)===String(cur)?"on":""}" aria-pressed="${String(v)===String(cur)}">${t}</button>`).join("")}</div>`;
 
+/* ---------- Learn: lessons, case studies, photos ---------- */
+const LI={};LESSONS.forEach((l,i)=>{LI[l.o]=i});
+let CREDITS={},lsn=null;
+fetch("img/credits.json").then(r=>r.ok?r.json():{}).then(j=>{CREDITS=obj(j);document.querySelectorAll(".photos figure[data-ph]").forEach(fillCredit)}).catch(()=>{});
+const qOf=o=>Q.filter(q=>DEEP[q[4]]&&DEEP[q[4]][0]===o);
+function lMastery(o){const qs=qOf(o),ok=qs.filter(q=>S.last[q[4]]===1).length;return {n:qs.length,ok,pct:qs.length?Math.round(ok/qs.length*100):0}}
+function fillCredit(f){
+  const c=CREDITS[f.dataset.ph],el=f.querySelector(".cr");if(!el)return;el.textContent="";
+  const a=document.createElement("a");a.target="_blank";a.rel="noopener";
+  if(c){a.href=typeof c.source==="string"&&/^https:\/\//.test(c.source)?c.source:"https://commons.wikimedia.org/";a.textContent=`Photo: ${c.author}, ${c.license}`;}
+  else{a.href="https://commons.wikimedia.org/";a.textContent="Photo: Wikimedia Commons"}
+  el.appendChild(a);
+}
+function photoHTML(ids){
+  if(!ids.length)return "";
+  return `<div class="photos">${ids.map(id=>{const c=CREDITS[id];return `<figure data-ph="${esc(id)}"><img src="img/${esc(id)}.jpg" alt="${esc(c?c.caption:id)}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>${esc(c?c.caption:PCAP[id]||"")}<span class="cr"></span></figcaption></figure>`}).join("")}</div>`;
+}
+const PCAP={rj45:"RJ45 (8P8C) plugs on Cat 5e patch cables",lc:"LC fiber connector",sc:"SC fiber connector",st:"ST fiber connector",mpo:"MPO multi-fiber connector",fconn:"F-type coaxial connector",sfp:"SFP transceiver",rack:"Switches and patch panels in a 19-inch rack",messy:"Poor cable management",dc:"Data center rows with cold-aisle containment",ups:"Data center UPS",ap:"Enterprise wireless access point",punch:"Punch-down tool",block110:"110 punch-down block",toner:"Tone generator and probe",tester:"Network cable tester",otdr:"OTDR",otdrtrace:"OTDR trace"};
+function learnList(f){
+  lsn=null;
+  paint("learn",`<h2>Learn</h2><p class="mut">In-depth lessons for every N10-009 objective, each with a real-world case study. Pick a lesson, then quiz yourself on just that objective.</p>
+  ${D.map((x,k)=>`<div class="lgrp" style="--c:${col(k+1)}"><h3>${k+1}. ${x.n} <small class="mut" style="font-weight:600;font-size:13px">${x.w}% of exam</small></h3>${LESSONS.filter(l=>l.d===k+1).map(l=>{const m=lMastery(l.o);return `<button class="lrow" data-act="lesson" data-o="${l.o}" style="--c:${col(k+1)}"><b class="o">${l.o}</b><span>${esc(l.t)}</span><small>${pl(m.n,"question")} · ${m.pct}% mastered${l.ph.length?` · ${pl(l.ph.length,"photo")}`:""}</small></button>`}).join("")}</div>`).join("")}`,f||"h2");
+}
+function lessonView(o,f){
+  const i=LI[o];if(i===undefined)return learnList();lsn=o;
+  const l=LESSONS[i],m=lMastery(o),nx=LESSONS[i+1],pv=LESSONS[i-1],c=col(l.d);
+  paint("learn",`<div class="lhead"><button class="link" data-act="llist" style="padding-left:0">← All lessons</button><span class="pill" style="--c:${c}">${D[l.d-1].n}</span></div>
+  <article class="lesson"><h2 tabindex="-1">${l.o} ${esc(l.t)}</h2><p class="objw">Objective ${l.o}: ${esc(l.obj)}</p>
+  ${photoHTML(l.ph)}
+  ${l.p.map(t=>`<p>${esc(t)}</p>`).join("")}
+  <div class="keyp"><h3>Key points</h3><ul>${l.k.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+  <div class="case" style="--c:${c}"><h3>Case study: ${esc(l.cs.t)}</h3><dl><dt>Situation</dt><dd>${esc(l.cs.s)}</dd><dt>What they found</dt><dd>${esc(l.cs.i)}</dd><dt>The fix</dt><dd>${esc(l.cs.r)}</dd><dt>The lesson</dt><dd>${esc(l.cs.l)}</dd></dl></div></article>
+  <div class="lnav">${m.n?`<button class="go" data-act="lquiz" data-o="${l.o}">Quiz objective ${l.o} (${pl(m.n,"question")})</button>`:""}${nx?`<button class="go ghost" data-act="lesson" data-o="${nx.o}">Next: ${nx.o} →</button>`:""}${pv?`<button class="link" data-act="lesson" data-o="${pv.o}">← ${pv.o}</button>`:""}</div>
+  <p class="mut" style="font-size:14px;margin-top:14px">${m.ok} of ${m.n} questions for this objective answered correctly so far.</p>`,f||"h2");
+  document.querySelectorAll("#learn .photos figure[data-ph]").forEach(fillCredit);
+}
+function deepHTML(i){
+  const q=Q[i],e=DEEP[q[4]];if(!e)return "";const l=LESSONS[LI[e[0]]];
+  return `<details class="deep"><summary>Go deeper</summary><p class="dh">Why the other options are wrong</p><ul>${q[2].slice(1).map((t,j)=>`<li><b>${esc(t)}:</b> ${esc(e[j+1])}</li>`).join("")}</ul>${l?`<button class="link" data-act="lesson" data-o="${l.o}" style="padding-left:0">Read lesson ${l.o}: ${esc(l.t)} →</button>`:""}</details>`;
+}
+
 /* ---------- Quiz ---------- */
-let qz=null,sel=ALL(),qlen=10,qmode="all";
-const pool=()=>Q.map((q,i)=>i).filter(i=>{const q=Q[i],id=q[4];return sel.has(q[0])&&(qmode==="all"||(qmode==="due"?isDue(id):qmode==="new"?S.last[id]!==1:S.last[id]===0))});
+let qz=null,sel=ALL(),qlen=10,qmode="all",qobj=null;
+const pool=()=>Q.map((q,i)=>i).filter(i=>{const q=Q[i],id=q[4];return sel.has(q[0])&&(!qobj||(DEEP[id]&&DEEP[id][0]===qobj))&&(qmode==="all"||(qmode==="due"?isDue(id):qmode==="new"?S.last[id]!==1:S.last[id]===0))});
 function setup(){
   qz=null;const n=pool().length;
   paint("quiz",`<h2>Practice quiz</h2><p class="mut">${Q.length} exam-style questions across all five domains. Right answers come back for review after 1, 3, 7, 14 and 30 days; misses come back tomorrow.</p>
-  <div class="lbl">Domains</div><div class="chips">${D.map((x,k)=>chip(k+1,x.n,sel.has(k+1),"qd")).join("")}</div>
+  ${qobj?`<p><b>Objective ${qobj} only:</b> ${esc(LESSONS[LI[qobj]].t)} <button class="link" data-act="qobjx">Show all objectives</button></p>`:`<div class="lbl">Domains</div><div class="chips">${D.map((x,k)=>chip(k+1,x.n,sel.has(k+1),"qd")).join("")}</div>`}
   <div class="lbl">Length</div>${seg("ql",[[10,"10"],[20,"20"],[40,"40"],["All","All"]],qlen,"n")}
   <div class="lbl">Which questions</div>${seg("qm",[["all","Any"],["due","Due for review"],["new","Not yet right"],["miss","Missed"]],qmode,"m")}
   <p class="mut">${pl(n,"question")} match.</p>
@@ -595,7 +1069,7 @@ function answer(k){
   if(ok)qz.right++;else qz.wrong.push(id);
   S.last[qid]=ok?1:0;grade(qid,ok);save();drawMetro();
   const last=qz.i===qz.ids.length-1;
-  $("fb").innerHTML=`<div class="exp" style="--c:${ok?"var(--ok)":"var(--bad)"}"><b class="${ok?"ok-t":"bad-t"}">${ok?"Correct.":"Not quite."}</b> ${ok?"":`The answer is “${esc(o[0])}”. `}${esc(x)}<p class="why"><b>Ask yourself:</b> ${EP[(qz.i+id)%EP.length]}</p></div><button class="go" data-act="next" id="nx">${last?"See results":"Next question"}</button>`;
+  $("fb").innerHTML=`<div class="exp" style="--c:${ok?"var(--ok)":"var(--bad)"}"><b class="${ok?"ok-t":"bad-t"}">${ok?"Correct.":"Not quite."}</b> ${ok?"":`The answer is “${esc(o[0])}”. `}${esc(x)}<p class="why"><b>Ask yourself:</b> ${EP[(qz.i+id)%EP.length]}</p>${deepHTML(id)}</div><button class="go" data-act="next" id="nx">${last?"See results":"Next question"}</button>`;
   $("nx").focus({preventScroll:true});$("fb").scrollIntoView({block:"nearest",behavior:"smooth"});
 }
 function results(){
@@ -607,7 +1081,7 @@ function results(){
   <div class="score"><b style="color:${scoreCol(pct)}">${pct}%</b><span class="mut">${qz.right} of ${n} correct</span></div>
   <p class="mut">The real exam passes at 720 on a 100–900 scale. Many candidates aim for 85% or more on practice sets before booking.</p>
   <div class="rows">${by.map(b=>`<div class="row" style="--c:${col(b.k+1)}"><span>${D[b.k].n}</span><small>${b.r} / ${b.t}</small><div class="meter"><i style="width:${b.r/b.t*100}%"></i></div></div>`).join("")}</div>
-  ${qz.wrong.length?`<div class="lbl">Review what you missed</div><div class="miss">${qz.wrong.map(i=>`<div><b>${esc(Q[i][1])}</b><p>✓ ${esc(Q[i][2][0])}</p></div>`).join("")}</div>`:""}
+  ${qz.wrong.length?`<div class="lbl">Review what you missed</div><div class="miss">${qz.wrong.map(i=>`<div><b>${esc(Q[i][1])}</b><p>✓ ${esc(Q[i][2][0])}</p>${deepHTML(i)}</div>`).join("")}</div>`:""}
   <div>${qz.wrong.length?`<button class="go" data-act="retry">Retry missed</button> `:""}<button class="go${qz.wrong.length?" ghost":""}" data-act="setup">New quiz</button></div>`,"h2");
   window.scrollTo({top:$("quiz").offsetTop-20,behavior:"smooth"});
 }
@@ -668,7 +1142,7 @@ function xfinish(auto){
   <div class="score"><b style="color:${scoreCol(pct)}">${pct}%</b><span class="mut">${right} of ${n} correct · ${mmss(used)} used</span></div>
   <p class="mut">CompTIA doesn't publish how its 100–900 scale maps to a percentage, so treat this as a readiness signal, not a predicted score.</p>
   <div class="rows">${by.map(b=>`<div class="row" style="--c:${col(b.k+1)}"><span>${D[b.k].n}</span><small>${b.r} / ${b.t}</small><div class="meter"><i style="width:${b.t?b.r/b.t*100:0}%"></i></div></div>`).join("")}</div>
-  ${wrong.length?`<div class="lbl">Review the ${wrong.length} you missed or skipped</div><div class="miss">${wrong.map(j=>{const [d,q,o,x]=Q[QI[ex.ids[j]]],a=ex.ans[j];return `<div style="border-left:5px solid ${col(d)}"><b>${j+1}. ${esc(q)}</b><p class="bad-t">${a===null?"Not answered":"✗ "+esc(o[a])}</p><p class="ok-t">✓ ${esc(o[0])}</p><p class="mut">${esc(x)}</p></div>`}).join("")}</div>`:""}
+  ${wrong.length?`<div class="lbl">Review the ${wrong.length} you missed or skipped</div><div class="miss">${wrong.map(j=>{const [d,q,o,x]=Q[QI[ex.ids[j]]],a=ex.ans[j];return `<div style="border-left:5px solid ${col(d)}"><b>${j+1}. ${esc(q)}</b><p class="bad-t">${a===null?"Not answered":"✗ "+esc(o[a])}</p><p class="ok-t">✓ ${esc(o[0])}</p><p class="mut">${esc(x)}</p>${deepHTML(QI[ex.ids[j]])}</div>`}).join("")}</div>`:""}
   <button class="go" data-act="xnew">Take another exam</button>`,"h2");
   if(away){xunseen=true;live("Time's up. Your practice exam was submitted.")}
   xlabel();if(!$("exam").hidden)xtop();
@@ -771,6 +1245,7 @@ document.addEventListener("submit",e=>{
 
 /* ---------- Progress ---------- */
 let armed=false,bkarm=false;
+function credList(){const el=$("pcred");if(!el)return;const ids=Object.keys(CREDITS);el.innerHTML=ids.length?photoHTML(ids):`<p class="mut">Photo credits appear here in the website and Android app.</p>`;el.querySelectorAll("figure[data-ph]").forEach(fillCredit)}
 function drawProg(f){
   const seen=Object.keys(S.last).length,miss=Object.values(S.last).filter(v=>v===0).length,qd=dueQ(),cdn=dueC();
   paint("progress",`<h2 tabindex="-1">Your progress</h2>
@@ -789,9 +1264,10 @@ function drawProg(f){
   <textarea id="bkt" rows="3" aria-label="Backup code" placeholder="Paste a backup code here to restore"></textarea>
   <button class="go" data-act="bkload" style="margin-top:12px">${bkarm?"Tap again to replace your progress":"Restore from code"}</button>
   <p id="bkm" class="mut" aria-live="polite"></p></details>
+  <details><summary>Photo credits</summary><p class="mut">Photos come from Wikimedia Commons under the licenses shown. Tap a credit to see the original file and its license.</p><div id="pcred"></div></details>
   <details id="wn"><summary>What's new · version ${VER}</summary><ul class="log">${LOG.map(([v,t])=>`<li><b>${v}</b> · ${esc(t)}</li>`).join("")}</ul>
   <button class="go ghost" data-act="chk" style="margin-top:8px">Check for updates</button><p id="updm" class="mut" aria-live="polite"></p></details>
-  <p style="margin-top:28px"><button class="link" data-act="reset">${armed?"Tap again to erase everything":"Reset all progress"}</button><br><small class="mut">Erases scores, the review schedule, streaks and any exam in progress.</small></p>`,f);
+  <p style="margin-top:28px"><button class="link" data-act="reset">${armed?"Tap again to erase everything":"Reset all progress"}</button><br><small class="mut">Erases scores, the review schedule, streaks and any exam in progress.</small></p>`,f);credList();
 }
 const enc=s=>"NP2:"+btoa(unescape(encodeURIComponent(JSON.stringify(s))));
 function dec(code){const t=String(code).trim().replace(/^NP2:/,"");return clean(JSON.parse(decodeURIComponent(escape(atob(t)))))}
@@ -827,11 +1303,12 @@ function hostSetup(){
 }
 
 /* ---------- Routing and events ---------- */
-const views=["quiz","exam","cards","ports","subnet","progress"];
+const views=["learn","quiz","exam","cards","ports","subnet","progress"];
 function route(){
-  const h=location.hash.slice(1),v=views.includes(h)?h:"quiz";
+  const h=location.hash.slice(1),lm=/^learn-(\d)-(\d)$/.exec(h),v=lm?"learn":views.includes(h)?h:"quiz";
   views.forEach(x=>{$(x).hidden=x!==v});
   document.querySelectorAll("nav [data-act=tab]").forEach(b=>{if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  if(v==="learn"){if(lm)lessonView(lm[1]+"."+lm[2]);else if(lsn||!$("learn").innerHTML)learnList()}
   if(v==="quiz"&&!qz)setup();
   if(v==="exam"){xunseen=false;xlabel();if(ex&&!ex.over)examQ();else if(!$("exam").innerHTML)examIntro()}
   if(v==="cards"&&(!deck.length||ci>=deck.length))cardsInit();
@@ -846,7 +1323,11 @@ const live$=()=>ex&&!ex.over;
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");if(!b||b.disabled)return;const a=b.dataset.act,d=+b.dataset.d;
   if(a==="tab")go(b.dataset.v);
-  else if(a==="stn"){sel=new Set([d]);qmode="all";go("quiz");start()}
+  else if(a==="stn"){sel=new Set([d]);qmode="all";qobj=null;go("quiz");start()}
+  else if(a==="lesson"){const o=b.dataset.o;go("learn-"+o.replace(".","-"));scrollTo({top:$("learn").offsetTop-8})}
+  else if(a==="llist"){go("learn")}
+  else if(a==="lquiz"){qobj=b.dataset.o;sel=ALL();qmode="all";qlen="All";go("quiz");start()}
+  else if(a==="qobjx"){qobj=null;setup()}
   else if(a==="qd"){tog(sel,d);setup()}
   else if(a==="ql"){qlen=b.dataset.n==="All"?"All":+b.dataset.n;setup()}
   else if(a==="qm"){qmode=b.dataset.m;setup()}
@@ -856,8 +1337,8 @@ document.addEventListener("click",e=>{
   else if(a==="end")results();
   else if(a==="retry"){qz={ids:shuf(qz.wrong),i:0,right:0,wrong:[]};showQ()}
   else if(a==="setup")setup();
-  else if(a==="duequiz"){sel=ALL();qmode="due";go("quiz");start()}
-  else if(a==="drill"){sel=new Set([d]);qmode="miss";go("quiz");start()}
+  else if(a==="duequiz"){sel=ALL();qobj=null;qmode="due";go("quiz");start()}
+  else if(a==="drill"){sel=new Set([d]);qobj=null;qmode="miss";go("quiz");start()}
   else if(a==="xstart")xstart(+b.dataset.n);
   else if(a==="xo"&&live$())xAns(+b.dataset.k);
   else if(a==="xmove"&&live$())xIdx(ex.i+ +b.dataset.s);

@@ -1,0 +1,20 @@
+[
+  {"id": "rj45", "file": "Cat-5e Ethernet network cable RJ45 end connectors.jpg", "caption": "RJ45 (8P8C) plugs on Cat 5e patch cables"},
+  {"id": "lc", "file": "LC-optical-fiber-connector-hdr-0a.jpg", "caption": "LC fiber connector: small form factor, push-pull latch"},
+  {"id": "sc", "file": "SC-optical-fiber-connector-hdr-0a.jpg", "caption": "SC fiber connector: square, push-pull"},
+  {"id": "st", "file": "ST-optical-fiber-connector-hdr-0a.jpg", "caption": "ST fiber connector: round, bayonet twist-lock"},
+  {"id": "mpo", "file": "MPO Stecker HR.jpg", "caption": "24-fiber MPO connector for high-speed parallel optics"},
+  {"id": "fconn", "file": "F Connector Side.jpg", "caption": "F-type connector on coaxial cable (cable modems, TV)"},
+  {"id": "sfp", "file": "SFP-front-RX-TX.jpg", "caption": "SFP transceiver, showing its separate transmit and receive ports"},
+  {"id": "rack", "file": "19-inch rackmount Ethernet switches and patch panels.jpg", "caption": "Rack-mounted switches patched to patch panels in a 19-inch rack"},
+  {"id": "messy", "file": "Server Rack with Spaghetti-Like Mass of Network Cables.jpg", "caption": "What poor cable management looks like"},
+  {"id": "dc", "file": "Cern datacenter.jpg", "caption": "Data center rows; the exposed rack rears show cold-aisle containment"},
+  {"id": "ups", "file": "MGE Uninterruptible Power Supply at NERSC.jpg", "caption": "Large UPS system in a data center"},
+  {"id": "ap", "file": "Cisco Aironet 1100.jpg", "caption": "Enterprise wireless access point"},
+  {"id": "punch", "file": "Punch-down-tool-Krone-and-110-0a.jpg", "caption": "Punch-down tool with Krone and 110 blades"},
+  {"id": "block110", "file": "110-punch-block-IDC-0a.jpg", "caption": "110 punch-down block (insulation displacement)"},
+  {"id": "toner", "file": "Tone-generator-and-wire-tracker-0a.jpg", "caption": "Tone generator (right) and probe (left) for tracing cables"},
+  {"id": "tester", "file": "Cable-tester-0a.jpg", "caption": "Basic network cable tester (wiremap and continuity)"},
+  {"id": "otdr", "file": "OTDR - Yokogawa AQ7270 - 1.jpg", "caption": "Optical time-domain reflectometer (OTDR)"},
+  {"id": "otdrtrace", "file": "OTDR trace data (5295373333).jpg", "caption": "OTDR trace: spikes and steps mark connectors, splices and breaks"}
+]
